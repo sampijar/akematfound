@@ -1,0 +1,2013 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Akemat Foundation — Perawat &amp; Donasi Kemanusiaan</title>
+<meta name="description" content="Akemat Foundation menghubungkan keluarga dengan perawat profesional dan membuka donasi untuk kesehatan masyarakat."/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet"/>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='10' fill='%231F4D3F'/%3E%3Cpath d='M24 36c-7-5.5-13-10.8-13-17A8 8 0 0 1 24 13a8 8 0 0 1 13 6c0 6.2-6 11.5-13 17z' fill='%23F2A541'/%3E%3C/svg%3E"/>
+<style>
+:root{
+  --bg:#FBF7F1;--bg-alt:#E8EFE7;--ink:#20302A;--ink-soft:#50645C;
+  --primary:#1F4D3F;--primary-light:#3A7363;--accent:#F2A541;--accent2:#E8714A;
+  --border:#DDD3C4;--card:#FFFFFF;--red:#DC3545;--green:#198754;
+  --font-d:"Sora",system-ui,sans-serif;--font-b:"Work Sans",system-ui,sans-serif;
+  --r-sm:8px;--r-md:14px;--r-lg:24px;
+  --sh-sm:0 2px 10px rgba(31,77,63,.06);--sh-md:0 12px 32px rgba(31,77,63,.10);
+  --tr:180ms ease;--w:1140px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--font-b);color:var(--ink);background:var(--bg);line-height:1.6;-webkit-font-smoothing:antialiased}
+img,svg{display:block;max-width:100%}
+h1,h2,h3,h4{font-family:var(--font-d);line-height:1.2;color:var(--primary)}
+h1{font-size:clamp(2rem,5vw,3.2rem);font-weight:800}
+h2{font-size:clamp(1.5rem,3vw,2.2rem);font-weight:700}
+h3{font-size:1.1rem;font-weight:700}
+p{color:var(--ink-soft)}
+a{color:var(--primary);text-decoration:none}
+ul,ol{list-style:none}
+button{font-family:inherit;cursor:pointer;border:none;background:none}
+input,select,textarea{font-family:inherit}
+
+/* ── LAYOUT ── */
+.wrap{width:100%;max-width:var(--w);margin:0 auto;padding:0 24px}
+
+/* ── BUTTONS ── */
+.btn{display:inline-flex;align-items:center;gap:6px;font-family:var(--font-d);font-weight:700;font-size:.9rem;padding:11px 22px;border-radius:999px;border:2px solid transparent;transition:transform var(--tr),background var(--tr),color var(--tr),border-color var(--tr);cursor:pointer}
+.btn:hover{transform:translateY(-1px)}
+.btn-primary{background:var(--primary);color:#fff}
+.btn-primary:hover{background:var(--primary-light)}
+.btn-accent{background:var(--accent);color:var(--primary)}
+.btn-accent:hover{background:#f7b863}
+.btn-outline{background:transparent;border-color:var(--primary);color:var(--primary)}
+.btn-outline:hover{background:var(--primary);color:#fff}
+.btn-ghost{background:transparent;color:var(--ink-soft);font-weight:600;padding:8px 14px}
+.btn-ghost:hover{color:var(--primary)}
+.btn-sm{padding:8px 16px;font-size:.82rem}
+.btn-danger{background:var(--red);color:#fff;border-color:var(--red)}
+.btn-success{background:var(--green);color:#fff;border-color:var(--green)}
+.btn-success:hover{background:#157347}
+
+/* ── PAGE STATES ── */
+.page{display:none}
+.page.active{display:block}
+
+/* ── TOAST ── */
+#toast{position:fixed;bottom:24px;right:24px;background:var(--primary);color:#fff;padding:12px 20px;border-radius:var(--r-md);font-family:var(--font-d);font-size:.9rem;font-weight:600;z-index:9999;transform:translateY(80px);opacity:0;transition:all .3s ease;pointer-events:none}
+#toast.show{transform:translateY(0);opacity:1}
+#toast.error{background:var(--red)}
+#toast.success{background:var(--green)}
+
+/* ════════════════════════════════
+   SITE HEADER
+════════════════════════════════ */
+.site-header{position:sticky;top:0;z-index:200;background:rgba(251,247,241,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px}
+.logo{display:flex;align-items:center;gap:10px}
+.logo-mark{width:34px;height:34px}
+.logo-text{font-family:var(--font-d);font-size:1rem;font-weight:700;color:var(--primary)}
+.logo-text strong{color:var(--accent2)}
+.header-nav{display:flex;align-items:center;gap:4px}
+.header-nav a,.header-nav button{font-size:.88rem;font-weight:600;color:var(--ink-soft);padding:8px 12px;border-radius:var(--r-sm);transition:color var(--tr),background var(--tr)}
+.header-nav a:hover,.header-nav button:hover{color:var(--primary);background:var(--bg-alt)}
+.header-nav .btn{color:#fff}
+.header-nav .btn:hover{color:#fff}
+
+/* ── USER AVATAR IN HEADER ── */
+.user-chip{display:flex;align-items:center;gap:8px;background:var(--bg-alt);border:1px solid var(--border);border-radius:999px;padding:5px 12px 5px 5px;cursor:pointer;transition:background var(--tr)}
+.user-chip:hover{background:var(--border)}
+.user-chip .ava{width:28px;height:28px;border-radius:50%;background:var(--primary);color:#fff;font-family:var(--font-d);font-size:.75rem;font-weight:700;display:flex;align-items:center;justify-content:center}
+.user-chip span{font-size:.82rem;font-weight:600;color:var(--ink)}
+
+/* ════════════════════════════════
+   LANDING / HERO
+════════════════════════════════ */
+#page-landing{padding:0}
+.hero{padding:80px 0 60px;background:linear-gradient(135deg,var(--bg) 60%,var(--bg-alt))}
+.hero-inner{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.eyebrow{font-family:var(--font-d);font-size:.78rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--accent2);margin-bottom:12px;display:block}
+.hero h1{margin-bottom:16px}
+.hero-sub{font-size:1.05rem;max-width:480px;margin-bottom:32px}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap}
+.hero-art svg{width:100%;max-width:380px;margin-left:auto}
+.stats-bar{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);border:1px solid var(--border);border-radius:var(--r-lg);overflow:hidden;margin-top:48px}
+.stat-item{background:var(--card);padding:24px 20px;text-align:center}
+.stat-num{font-family:var(--font-d);font-size:1.9rem;font-weight:800;color:var(--primary)}
+.stat-label{font-size:.82rem;color:var(--ink-soft);margin-top:2px}
+
+/* ── ROLE PICKER ── */
+.role-section{padding:80px 0;background:var(--bg)}
+.role-section h2{text-align:center;margin-bottom:8px}
+.role-section .sub{text-align:center;margin-bottom:48px;font-size:1rem}
+.role-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.role-card{background:var(--card);border:2px solid var(--border);border-radius:var(--r-lg);padding:36px 28px;text-align:center;cursor:pointer;transition:border-color var(--tr),box-shadow var(--tr),transform var(--tr)}
+.role-card:hover{border-color:var(--primary);box-shadow:var(--sh-md);transform:translateY(-4px)}
+.role-card .icon{width:64px;height:64px;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 20px;font-size:1.8rem}
+.icon-patient{background:#FFF3E0}
+.icon-nurse{background:#E8F5E9}
+.icon-donor{background:#E3F2FD}
+.role-card h3{margin-bottom:8px;font-size:1.15rem}
+.role-card p{font-size:.9rem;margin-bottom:20px}
+
+/* ── PROJECT DONASI HOMEPAGE ── */
+.projects-preview{padding:80px 0;background:var(--bg-alt)}
+.projects-preview h2{text-align:center;margin-bottom:8px}
+.projects-preview .sub{text-align:center;margin-bottom:40px}
+.proj-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.proj-card{background:var(--card);border-radius:var(--r-lg);overflow:hidden;box-shadow:var(--sh-sm);transition:box-shadow var(--tr),transform var(--tr)}
+.proj-card:hover{box-shadow:var(--sh-md);transform:translateY(-3px)}
+.proj-img{height:160px;display:flex;align-items:center;justify-content:center;font-size:3rem}
+.proj-body{padding:20px}
+.proj-body h3{font-size:1rem;margin-bottom:6px}
+.proj-body p{font-size:.85rem;margin-bottom:14px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.progress-bar{background:var(--bg-alt);border-radius:999px;height:8px;overflow:hidden;margin-bottom:10px}
+.progress-fill{height:100%;background:var(--accent);border-radius:999px;transition:width .6s ease}
+.proj-meta{display:flex;justify-content:space-between;font-size:.78rem;color:var(--ink-soft);margin-bottom:14px}
+.proj-meta strong{color:var(--accent2)}
+
+/* ── NURSE SECTION LANDING ── */
+.nurses-preview{padding:80px 0;background:var(--bg)}
+.nurses-preview h2{margin-bottom:8px}
+.nurses-preview .sub{margin-bottom:40px}
+.nurse-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.nurse-card{background:var(--card);border:1px solid var(--border);border-radius:var(--r-lg);padding:24px;display:flex;flex-direction:column;gap:10px;transition:box-shadow var(--tr)}
+.nurse-card:hover{box-shadow:var(--sh-md)}
+.nurse-head{display:flex;align-items:center;gap:14px}
+.nurse-ava{width:56px;height:56px;border-radius:50%;background:var(--bg-alt);display:flex;align-items:center;justify-content:center;font-size:1.5rem}
+.nurse-info h3{font-size:1rem;margin-bottom:2px}
+.nurse-rating{font-size:.82rem;color:var(--accent2)}
+.nurse-tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{background:var(--bg-alt);border-radius:999px;padding:3px 10px;font-size:.75rem;font-weight:600;color:var(--primary)}
+.available{color:var(--green);font-size:.8rem;font-weight:600}
+
+/* ════════════════════════════════
+   AUTH PAGES
+════════════════════════════════ */
+.auth-wrap{min-height:calc(100vh - 64px);display:flex;align-items:center;justify-content:center;padding:40px 24px;background:linear-gradient(135deg,var(--bg) 60%,var(--bg-alt))}
+.auth-card{background:var(--card);border-radius:var(--r-lg);padding:40px;width:100%;max-width:440px;box-shadow:var(--sh-md)}
+.auth-card .logo{justify-content:center;margin-bottom:24px}
+.auth-card h2{text-align:center;margin-bottom:4px}
+.auth-card .sub{text-align:center;font-size:.9rem;margin-bottom:28px}
+.role-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:var(--bg-alt);border-radius:var(--r-md);padding:4px;margin-bottom:24px}
+.role-tab{padding:8px;border-radius:10px;font-size:.8rem;font-weight:700;font-family:var(--font-d);color:var(--ink-soft);transition:all var(--tr);text-align:center;cursor:pointer;border:none;background:none}
+.role-tab.active{background:var(--card);color:var(--primary);box-shadow:var(--sh-sm)}
+.form-group{margin-bottom:16px}
+.form-group label{display:block;font-size:.85rem;font-weight:600;color:var(--ink);margin-bottom:6px}
+.form-group input,.form-group select,.form-group textarea{width:100%;border:1.5px solid var(--border);border-radius:var(--r-sm);padding:10px 14px;font-size:.9rem;background:var(--bg);color:var(--ink);transition:border-color var(--tr)}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{outline:none;border-color:var(--primary)}
+.form-group textarea{resize:vertical;min-height:80px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.auth-switch{text-align:center;margin-top:16px;font-size:.88rem;color:var(--ink-soft)}
+.auth-switch a{color:var(--primary);font-weight:600}
+
+/* ════════════════════════════════
+   DASHBOARD
+════════════════════════════════ */
+.dashboard-layout{display:grid;grid-template-columns:240px 1fr;min-height:calc(100vh - 64px)}
+.sidebar{background:var(--card);border-right:1px solid var(--border);padding:24px 0}
+.sidebar-user{padding:0 20px 20px;border-bottom:1px solid var(--border);margin-bottom:12px}
+.sidebar-ava{width:52px;height:52px;border-radius:50%;background:var(--primary);color:#fff;font-family:var(--font-d);font-size:1.3rem;font-weight:700;display:flex;align-items:center;justify-content:center;margin-bottom:10px}
+.sidebar-name{font-family:var(--font-d);font-weight:700;font-size:.95rem;color:var(--primary);margin-bottom:2px}
+.sidebar-role{font-size:.75rem;font-weight:600;color:var(--accent2);text-transform:uppercase;letter-spacing:.05em;background:rgba(242,165,65,.12);padding:2px 8px;border-radius:999px;display:inline-block}
+.sidebar-nav{padding:8px 12px}
+.sidebar-nav a{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:var(--r-sm);font-size:.88rem;font-weight:600;color:var(--ink-soft);transition:all var(--tr);margin-bottom:2px}
+.sidebar-nav a:hover,.sidebar-nav a.active{background:var(--bg-alt);color:var(--primary)}
+.sidebar-nav a.active{background:rgba(31,77,63,.08);color:var(--primary)}
+.sidebar-nav .icon{font-size:1.1rem;width:22px;text-align:center}
+.dash-main{padding:32px;background:var(--bg);overflow-y:auto}
+.dash-header{margin-bottom:28px}
+.dash-header h2{margin-bottom:4px}
+.dash-header p{font-size:.9rem}
+
+/* ── DASH SECTION ── */
+.dash-section{display:none}
+.dash-section.active{display:block}
+.dash-grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-bottom:28px}
+.dash-grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.kpi{background:var(--card);border-radius:var(--r-md);padding:22px;box-shadow:var(--sh-sm)}
+.kpi-label{font-size:.78rem;font-weight:600;color:var(--ink-soft);text-transform:uppercase;letter-spacing:.05em;margin-bottom:6px}
+.kpi-val{font-family:var(--font-d);font-size:1.9rem;font-weight:800;color:var(--primary)}
+.kpi-sub{font-size:.8rem;color:var(--ink-soft);margin-top:2px}
+.card-section{background:var(--card);border-radius:var(--r-md);padding:24px;box-shadow:var(--sh-sm);margin-bottom:24px}
+.card-section-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+.card-section-head h3{font-size:1rem}
+
+/* ── TABLE ── */
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:.87rem}
+th{text-align:left;padding:10px 14px;font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--ink-soft);border-bottom:2px solid var(--border);background:var(--bg)}
+td{padding:12px 14px;border-bottom:1px solid var(--border);color:var(--ink)}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:var(--bg)}
+
+/* ── BADGE ── */
+.badge{display:inline-block;padding:3px 10px;border-radius:999px;font-size:.73rem;font-weight:700}
+.badge-green{background:#D1FAE5;color:#065F46}
+.badge-yellow{background:#FEF3C7;color:#92400E}
+.badge-red{background:#FEE2E2;color:#991B1B}
+.badge-blue{background:#DBEAFE;color:#1E40AF}
+.badge-gray{background:var(--bg-alt);color:var(--ink-soft)}
+
+/* ── NURSE BOOKING (HaloDoc style) ── */
+.nurse-search-bar{display:flex;gap:12px;margin-bottom:28px;flex-wrap:wrap}
+.nurse-search-bar input,.nurse-search-bar select{flex:1;min-width:160px;border:1.5px solid var(--border);border-radius:var(--r-sm);padding:10px 14px;font-size:.9rem;background:var(--card)}
+.nurse-list{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.nurse-card-full{background:var(--card);border:1.5px solid var(--border);border-radius:var(--r-lg);padding:22px;transition:border-color var(--tr),box-shadow var(--tr)}
+.nurse-card-full:hover{border-color:var(--primary);box-shadow:var(--sh-md)}
+.ncf-head{display:flex;gap:16px;align-items:flex-start;margin-bottom:14px}
+.ncf-ava{width:64px;height:64px;border-radius:50%;background:var(--bg-alt);display:flex;align-items:center;justify-content:center;font-size:2rem;flex-shrink:0}
+.ncf-name{font-family:var(--font-d);font-weight:700;font-size:1rem;margin-bottom:3px;color:var(--primary)}
+.ncf-spec{font-size:.82rem;color:var(--ink-soft);margin-bottom:4px}
+.ncf-rating{font-size:.82rem;color:var(--accent2)}
+.ncf-meta{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
+.ncf-meta-item{background:var(--bg);border-radius:var(--r-sm);padding:8px 10px;text-align:center}
+.ncf-meta-item .val{font-family:var(--font-d);font-weight:700;font-size:.95rem;color:var(--primary)}
+.ncf-meta-item .lbl{font-size:.7rem;color:var(--ink-soft)}
+.ncf-actions{display:flex;gap:8px}
+
+/* ── DONATION PROJECT CARDS ── */
+.donate-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.donate-proj-card{background:var(--card);border-radius:var(--r-lg);overflow:hidden;box-shadow:var(--sh-sm)}
+.dpc-img{height:140px;display:flex;align-items:center;justify-content:center;font-size:3rem}
+.dpc-body{padding:18px}
+.dpc-body h3{font-size:.95rem;margin-bottom:6px}
+.dpc-desc{font-size:.83rem;margin-bottom:12px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.dpc-progress{margin-bottom:10px}
+.dpc-meta{display:flex;justify-content:space-between;font-size:.78rem;color:var(--ink-soft);margin-bottom:14px}
+.dpc-amount{font-family:var(--font-d);font-weight:700;color:var(--accent2)}
+
+/* ── DONATE FORM ── */
+.donate-tiers{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px}
+.tier-btn{border:2px solid var(--border);border-radius:var(--r-md);padding:12px 8px;text-align:center;cursor:pointer;transition:all var(--tr);background:var(--card)}
+.tier-btn:hover,.tier-btn.active{border-color:var(--accent);background:rgba(242,165,65,.08)}
+.tier-btn .amt{font-family:var(--font-d);font-weight:700;font-size:.85rem;color:var(--primary)}
+.tier-btn .lbl{font-size:.7rem;color:var(--ink-soft);margin-top:2px}
+
+/* ── MODAL ── */
+.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:500;display:none;align-items:center;justify-content:center;padding:20px}
+.modal-bg.open{display:flex}
+.modal{background:var(--card);border-radius:var(--r-lg);padding:36px;width:100%;max-width:520px;max-height:90vh;overflow-y:auto;box-shadow:0 24px 64px rgba(0,0,0,.2);position:relative}
+.modal-close{position:absolute;top:16px;right:16px;background:var(--bg-alt);border:none;border-radius:50%;width:34px;height:34px;font-size:1.2rem;cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--ink-soft)}
+.modal-close:hover{background:var(--border)}
+.modal h3{margin-bottom:4px}
+.modal .sub{font-size:.88rem;margin-bottom:24px}
+.modal-actions{display:flex;gap:10px;margin-top:20px}
+
+/* ── BOOKING SLOT ── */
+.slot-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:16px}
+.slot-btn{border:1.5px solid var(--border);border-radius:var(--r-sm);padding:8px 4px;text-align:center;cursor:pointer;font-size:.78rem;font-weight:600;background:var(--card);transition:all var(--tr)}
+.slot-btn:hover,.slot-btn.active{border-color:var(--primary);background:rgba(31,77,63,.06);color:var(--primary)}
+.slot-btn.taken{background:var(--bg-alt);color:var(--border);cursor:not-allowed}
+
+/* ── HISTORY TIMELINE ── */
+.timeline{display:flex;flex-direction:column;gap:16px}
+.tl-item{display:flex;gap:14px;align-items:flex-start}
+.tl-dot{width:10px;height:10px;border-radius:50%;background:var(--accent);flex-shrink:0;margin-top:6px}
+.tl-dot.done{background:var(--green)}
+.tl-body h4{font-size:.9rem;font-weight:700;color:var(--primary);margin-bottom:2px}
+.tl-body p{font-size:.82rem;margin:0}
+
+/* ── RESPONSIVE ── */
+@media(max-width:900px){
+  .dashboard-layout{grid-template-columns:1fr}
+  .sidebar{display:none}
+  .hero-inner{grid-template-columns:1fr}
+  .hero-art{display:none}
+  .role-grid,.proj-grid,.nurse-grid{grid-template-columns:1fr 1fr}
+  .dash-grid-3{grid-template-columns:1fr 1fr}
+  .nurse-list{grid-template-columns:1fr}
+  .donate-grid{grid-template-columns:1fr}
+  .donate-tiers{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:600px){
+  .role-grid,.proj-grid,.nurse-grid{grid-template-columns:1fr}
+  .dash-grid-3,.dash-grid-2{grid-template-columns:1fr}
+  .form-row{grid-template-columns:1fr}
+  .slot-grid{grid-template-columns:repeat(3,1fr)}
+  .stats-bar{grid-template-columns:1fr}
+  .header-nav .nav-links{display:none}
+  .auth-card{padding:28px 20px}
+}
+</style>
+</head>
+<body>
+
+<!-- ══════════ HEADER ══════════ -->
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a href="#" class="logo" onclick="showPage('landing');return false">
+      <svg class="logo-mark" viewBox="0 0 48 48" aria-hidden="true">
+        <rect width="48" height="48" rx="10" fill="#1F4D3F"/>
+        <path d="M24 36c-7-5.5-13-10.8-13-17A8 8 0 0 1 24 13a8 8 0 0 1 13 6c0 6.2-6 11.5-13 17z" fill="#F2A541"/>
+        <path d="M20 22h8M24 18v8" stroke="#1F4D3F" stroke-width="2.4" stroke-linecap="round"/>
+      </svg>
+      <span class="logo-text">Akemat <strong>Foundation</strong></span>
+    </a>
+    <nav class="header-nav" id="headerNav">
+      <div class="nav-links" id="navLinks">
+        <a href="#" onclick="scrollToSection('hero');return false">Beranda</a>
+        <a href="#" onclick="showPage('nurses-public');return false">Cari Perawat</a>
+        <a href="#" onclick="showPage('donate-public');return false">Donasi</a>
+      </div>
+      <div id="authButtons">
+        <a href="#" class="btn btn-ghost btn-sm" onclick="showPage('login');return false">Masuk</a>
+        <a href="#" class="btn btn-primary btn-sm" onclick="showPage('register');return false">Daftar</a>
+      </div>
+      <div id="userChip" style="display:none">
+        <div class="user-chip" onclick="showPage('dashboard');return false">
+          <div class="ava" id="headerAva">U</div>
+          <span id="headerName">User</span>
+        </div>
+        <button class="btn btn-ghost btn-sm" onclick="logout()" style="margin-left:6px">Keluar</button>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<!-- ══════════ TOAST ══════════ -->
+<div id="toast"></div>
+
+<!-- ══════════ MODAL BG ══════════ -->
+<div class="modal-bg" id="modalBg" onclick="closeModal(event)">
+  <div class="modal" id="modalBox">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div id="modalContent"></div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════
+  PAGE: LANDING
+═══════════════════════════════════════ -->
+<div id="page-landing" class="page active">
+
+  <!-- HERO -->
+  <section class="hero" id="hero">
+    <div class="wrap hero-inner">
+      <div class="hero-content">
+        <span class="eyebrow">Yayasan Kemanusiaan · Melayani sejak 2019</span>
+        <h1>Perawat tepercaya, hadir di rumah karena kepedulian Anda</h1>
+        <p class="hero-sub">Akemat Foundation mempertemukan keluarga yang membutuhkan perawatan rumah dengan perawat profesional terverifikasi. Seluruh layanan disubsidi oleh donasi masyarakat.</p>
+        <div class="hero-actions">
+          <a href="#" class="btn btn-primary" onclick="showPage('register');return false">Mulai sekarang</a>
+          <a href="#" class="btn btn-outline" onclick="showPage('donate-public');return false">Lihat donasi</a>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <svg viewBox="0 0 420 380" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="210" cy="195" r="175" fill="#E3EFE7"/>
+          <polygon points="60,205 175,110 290,205" fill="#3A7363"/>
+          <rect x="80" y="205" width="190" height="130" rx="8" fill="#1F4D3F"/>
+          <rect x="195" y="245" width="48" height="90" rx="4" fill="#FBF7F1"/>
+          <rect x="105" y="240" width="46" height="46" rx="4" fill="#F2A541"/>
+          <line x1="128" y1="240" x2="128" y2="286" stroke="#1F4D3F" stroke-width="3"/>
+          <line x1="105" y1="263" x2="151" y2="263" stroke="#1F4D3F" stroke-width="3"/>
+          <circle cx="320" cy="210" r="24" fill="#E8714A"/>
+          <rect x="300" y="238" width="40" height="78" rx="16" fill="#E8714A"/>
+          <rect x="286" y="252" width="68" height="16" rx="8" fill="#1F4D3F"/>
+          <path d="M255 150c-5-7-17-2-9 9l9 9 9-9c8-11-4-16-9-9z" fill="#F2A541"/>
+          <g stroke="#3A7363" stroke-width="4" stroke-linecap="round">
+            <path d="M70 90h18M79 81v18"/><path d="M340 320h16M348 312v16"/>
+          </g>
+          <circle cx="60" cy="290" r="6" fill="#F2A541"/>
+          <circle cx="345" cy="120" r="5" fill="#E8714A"/>
+        </svg>
+      </div>
+    </div>
+    <div class="wrap">
+      <div class="stats-bar">
+        <div class="stat-item"><div class="stat-num">2.400+</div><div class="stat-label">Keluarga terlayani</div></div>
+        <div class="stat-item"><div class="stat-num">320</div><div class="stat-label">Perawat terverifikasi</div></div>
+        <div class="stat-item"><div class="stat-num">Rp 4,2M</div><div class="stat-label">Dana tersalurkan</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ROLE PICKER -->
+  <section class="role-section">
+    <div class="wrap">
+      <h2>Anda siapa?</h2>
+      <p class="sub">Pilih peran Anda untuk memulai</p>
+      <div class="role-grid" style="grid-template-columns:repeat(4,1fr)">
+        <div class="role-card" onclick="showRegisterAs('patient')">
+          <div class="icon icon-patient">🏥</div>
+          <h3>Butuh Perawat</h3>
+          <p>Temukan perawat profesional terverifikasi untuk keluarga Anda. Jadwalkan kunjungan sesuai kebutuhan.</p>
+          <span class="btn btn-primary btn-sm">Cari Perawat</span>
+        </div>
+        <div class="role-card" onclick="showRegisterAs('nurse')">
+          <div class="icon icon-nurse">👩‍⚕️</div>
+          <h3>Saya Perawat</h3>
+          <p>Tawarkan jasa Anda kepada keluarga yang membutuhkan. Atur jadwal dan tingkatkan penghasilan.</p>
+          <span class="btn btn-success btn-sm">Daftar sebagai Perawat</span>
+        </div>
+        <div class="role-card" onclick="showRegisterAs('donor')">
+          <div class="icon icon-donor">💛</div>
+          <h3>Ingin Donasi</h3>
+          <p>Dukung program perawatan kesehatan masyarakat. Pilih project donasi yang ingin Anda bantu.</p>
+          <span class="btn btn-accent btn-sm">Mulai Donasi</span>
+        </div>
+        <div class="role-card" onclick="showRegisterAs('proposer')">
+          <div class="icon" style="background:#EDE7F6">📋</div>
+          <h3>Ajukan Project</h3>
+          <p>Miliki program kemanusiaan? Buat campaign donasi dan kumpulkan dukungan dari masyarakat luas.</p>
+          <span class="btn btn-outline btn-sm">Daftar sebagai Pengaju</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DONASI PREVIEW -->
+  <section class="projects-preview">
+    <div class="wrap">
+      <h2>Project Donasi Aktif</h2>
+      <p class="sub">Pilih project yang ingin Anda dukung</p>
+      <div class="proj-grid" id="landingProjects"></div>
+      <div style="text-align:center;margin-top:32px">
+        <a href="#" class="btn btn-primary" onclick="showPage('donate-public');return false">Lihat semua project →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- PERAWAT PREVIEW -->
+  <section class="nurses-preview">
+    <div class="wrap">
+      <h2>Perawat Tersedia</h2>
+      <p class="sub">Tenaga medis terverifikasi siap melayani</p>
+      <div class="nurse-grid" id="landingNurses"></div>
+      <div style="text-align:center;margin-top:32px">
+        <a href="#" class="btn btn-outline" onclick="showPage('nurses-public');return false">Lihat semua perawat →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer style="background:var(--primary);color:#fff;padding:48px 0 24px">
+    <div class="wrap" style="display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:40px">
+      <div>
+        <div class="logo" style="margin-bottom:12px">
+          <svg class="logo-mark" viewBox="0 0 48 48"><rect width="48" height="48" rx="10" fill="#F2A541"/><path d="M24 36c-7-5.5-13-10.8-13-17A8 8 0 0 1 24 13a8 8 0 0 1 13 6c0 6.2-6 11.5-13 17z" fill="#FBF7F1"/></svg>
+          <span style="font-family:var(--font-d);font-weight:700;color:#fff">Akemat <strong style="color:var(--accent)">Foundation</strong></span>
+        </div>
+        <p style="color:rgba(255,255,255,.7);font-size:.88rem;max-width:280px">Menghadirkan perawat tepercaya bagi keluarga yang membutuhkan, didukung oleh donasi masyarakat.</p>
+      </div>
+      <div>
+        <h3 style="color:#fff;margin-bottom:14px;font-size:.9rem">Layanan</h3>
+        <ul style="display:flex;flex-direction:column;gap:8px">
+          <li><a href="#" style="color:rgba(255,255,255,.7);font-size:.88rem" onclick="showPage('nurses-public');return false">Cari Perawat</a></li>
+          <li><a href="#" style="color:rgba(255,255,255,.7);font-size:.88rem" onclick="showPage('donate-public');return false">Donasi</a></li>
+          <li><a href="#" style="color:rgba(255,255,255,.7);font-size:.88rem" onclick="showRegisterAs('nurse');return false">Daftar Perawat</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 style="color:#fff;margin-bottom:14px;font-size:.9rem">Kontak</h3>
+        <p style="color:rgba(255,255,255,.7);font-size:.88rem">📱 +62 812-3456-7890</p>
+        <p style="color:rgba(255,255,255,.7);font-size:.88rem">📧 info@akematfoundation.org</p>
+        <p style="color:rgba(255,255,255,.7);font-size:.88rem">🕐 Senin–Sabtu 08.00–17.00</p>
+      </div>
+    </div>
+    <div class="wrap" style="border-top:1px solid rgba(255,255,255,.15);margin-top:32px;padding-top:20px;text-align:center">
+      <p style="color:rgba(255,255,255,.5);font-size:.8rem">© 2025 Akemat Foundation. Semua hak cipta dilindungi.</p>
+    </div>
+  </footer>
+</div>
+
+<!-- ═══════════════════════════════════════
+  PAGE: REGISTER
+═══════════════════════════════════════ -->
+<div id="page-register" class="page">
+  <div class="auth-wrap">
+    <div class="auth-card">
+      <div class="logo" style="justify-content:center;margin-bottom:20px">
+        <svg class="logo-mark" viewBox="0 0 48 48"><rect width="48" height="48" rx="10" fill="#1F4D3F"/><path d="M24 36c-7-5.5-13-10.8-13-17A8 8 0 0 1 24 13a8 8 0 0 1 13 6c0 6.2-6 11.5-13 17z" fill="#F2A541"/><path d="M20 22h8M24 18v8" stroke="#1F4D3F" stroke-width="2.4" stroke-linecap="round"/></svg>
+        <span class="logo-text">Akemat <strong>Foundation</strong></span>
+      </div>
+      <h2>Buat Akun</h2>
+      <p class="sub" style="margin-bottom:20px">Pilih peran Anda</p>
+      <div class="role-tabs" style="grid-template-columns:repeat(4,1fr)">
+        <button class="role-tab active" onclick="setRegRole('patient',this)">🏥 Pasien</button>
+        <button class="role-tab" onclick="setRegRole('nurse',this)">👩‍⚕️ Perawat</button>
+        <button class="role-tab" onclick="setRegRole('donor',this)">💛 Donatur</button>
+        <button class="role-tab" onclick="setRegRole('proposer',this)">📋 Pengaju</button>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>Nama Depan</label><input type="text" id="regFirst" placeholder="Budi"/></div>
+        <div class="form-group"><label>Nama Belakang</label><input type="text" id="regLast" placeholder="Santoso"/></div>
+      </div>
+      <div class="form-group"><label>Email</label><input type="email" id="regEmail" placeholder="budi@email.com"/></div>
+      <div class="form-group"><label>Nomor WhatsApp</label><input type="tel" id="regPhone" placeholder="08xx-xxxx-xxxx"/></div>
+      <div class="form-group"><label>Kota / Lokasi</label><input type="text" id="regCity" placeholder="Bogor, Jawa Barat"/></div>
+      <div class="form-group"><label>Password</label><input type="password" id="regPass" placeholder="Min. 6 karakter"/></div>
+      <!-- Nurse extra fields -->
+      <div id="nurseExtraReg" style="display:none">
+        <div class="form-group"><label>Spesialisasi</label>
+          <select id="regSpec">
+            <option value="Perawatan Lansia">Perawatan Lansia</option>
+            <option value="Pasca Operasi">Pasca Operasi</option>
+            <option value="Ibu &amp; Bayi">Ibu &amp; Bayi</option>
+            <option value="Penyakit Kronis">Penyakit Kronis</option>
+            <option value="Rehabilitasi">Rehabilitasi</option>
+          </select>
+        </div>
+        <div class="form-group"><label>Pendidikan Terakhir</label>
+          <select id="regEdu">
+            <option value="D3 Keperawatan">D3 Keperawatan</option>
+            <option value="D4 Keperawatan">D4 Keperawatan</option>
+            <option value="S1 Keperawatan / Ners">S1 Keperawatan / Ners</option>
+            <option value="S2 Keperawatan">S2 Keperawatan</option>
+            <option value="SPK (Sekolah Perawat Kesehatan)">SPK (Sekolah Perawat Kesehatan)</option>
+          </select>
+        </div>
+        <div class="form-group"><label>Pengalaman (tahun)</label><input type="number" id="regExp" placeholder="3" min="0"/></div>
+        <div class="form-row">
+          <div class="form-group"><label>Nomor STR</label><input type="text" id="regStr" placeholder="STR-123456"/></div>
+          <div class="form-group"><label>Nomor SIP</label><input type="text" id="regSip" placeholder="SIP-123456"/></div>
+        </div>
+      </div>
+      <!-- Proposer extra fields -->
+      <div id="proposerExtraReg" style="display:none">
+        <div style="background:rgba(242,165,65,.08);border:1.5px solid var(--accent);border-radius:var(--r-md);padding:14px;margin-bottom:16px">
+          <div style="font-size:.82rem;font-weight:700;color:var(--accent2);margin-bottom:4px">📋 Pengaju Project Donasi</div>
+          <div style="font-size:.82rem;color:var(--ink-soft)">Daftarkan diri Anda sebagai pengaju project donasi. Setelah mendaftar, Anda bisa membuat dan mengelola campaign donasi.</div>
+        </div>
+        <div class="form-group"><label>Nama Organisasi / Lembaga</label><input type="text" id="regOrg" placeholder="Yayasan / Komunitas / Pribadi"/></div>
+        <div class="form-group"><label>Kategori Project</label>
+          <select id="regOrgCat">
+            <option value="Kesehatan">Kesehatan</option>
+            <option value="Pendidikan">Pendidikan</option>
+            <option value="Sosial">Sosial</option>
+            <option value="Bencana">Bencana Alam</option>
+            <option value="Lainnya">Lainnya</option>
+          </select>
+        </div>
+        <div class="form-group"><label>Nomor Rekening / DANA / GoPay</label><input type="text" id="regBank" placeholder="BCA 1234567890 a.n. Nama"/></div>
+      </div>
+      <button class="btn btn-primary" style="width:100%;margin-top:8px" onclick="doRegister()">Daftar sekarang</button>
+      <p class="auth-switch">Sudah punya akun? <a href="#" onclick="showPage('login');return false">Masuk</a></p>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════
+  PAGE: LOGIN
+═══════════════════════════════════════ -->
+<div id="page-login" class="page">
+  <div class="auth-wrap">
+    <div class="auth-card">
+      <div class="logo" style="justify-content:center;margin-bottom:20px">
+        <svg class="logo-mark" viewBox="0 0 48 48"><rect width="48" height="48" rx="10" fill="#1F4D3F"/><path d="M24 36c-7-5.5-13-10.8-13-17A8 8 0 0 1 24 13a8 8 0 0 1 13 6c0 6.2-6 11.5-13 17z" fill="#F2A541"/><path d="M20 22h8M24 18v8" stroke="#1F4D3F" stroke-width="2.4" stroke-linecap="round"/></svg>
+        <span class="logo-text">Akemat <strong>Foundation</strong></span>
+      </div>
+      <h2>Selamat Datang</h2>
+      <p class="sub" style="margin-bottom:24px">Masuk ke akun Anda</p>
+      <div class="form-group"><label>Email</label><input type="email" id="loginEmail" placeholder="email@anda.com"/></div>
+      <div class="form-group"><label>Password</label><input type="password" id="loginPass" placeholder="Password"/></div>
+      <button class="btn btn-primary" style="width:100%;margin-top:4px" onclick="doLogin()">Masuk</button>
+      <div style="text-align:center;margin:16px 0;color:var(--border)">— atau coba akun demo —</div>
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px">
+        <button class="btn btn-outline btn-sm" onclick="loginDemo('patient')">👤 Pasien</button>
+        <button class="btn btn-outline btn-sm" onclick="loginDemo('nurse')">👩‍⚕️ Perawat</button>
+        <button class="btn btn-outline btn-sm" onclick="loginDemo('donor')">💛 Donatur</button>
+        <button class="btn btn-outline btn-sm" onclick="loginDemo('proposer')">📋 Pengaju</button>
+      </div>
+      <p class="auth-switch">Belum punya akun? <a href="#" onclick="showPage('register');return false">Daftar</a></p>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════
+  PAGE: DASHBOARD
+═══════════════════════════════════════ -->
+<div id="page-dashboard" class="page">
+  <div class="dashboard-layout">
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="sidebar-user">
+        <div class="sidebar-ava" id="sidebarAva">U</div>
+        <div class="sidebar-name" id="sidebarName">Nama User</div>
+        <span class="sidebar-role" id="sidebarRole">Pasien</span>
+      </div>
+      <nav class="sidebar-nav" id="sidebarNav"></nav>
+    </aside>
+    <!-- MAIN -->
+    <main class="dash-main" id="dashMain">
+      <!-- sections injected by JS -->
+    </main>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════
+  PAGE: PUBLIC NURSES
+═══════════════════════════════════════ -->
+<div id="page-nurses-public" class="page">
+  <div class="wrap" style="padding-top:40px;padding-bottom:60px">
+    <div style="margin-bottom:28px">
+      <h2>Temukan Perawat</h2>
+      <p>Pilih perawat profesional yang sesuai dengan kebutuhan Anda</p>
+    </div>
+    <div class="nurse-search-bar">
+      <input type="text" placeholder="🔍 Cari nama atau spesialisasi..." id="nurseSearchInput" oninput="filterNurses()"/>
+      <select id="nurseFilterSpec" onchange="filterNurses()">
+        <option value="">Semua Spesialisasi</option>
+        <option>Perawatan Lansia</option>
+        <option>Pasca Operasi</option>
+        <option>Ibu &amp; Bayi</option>
+        <option>Penyakit Kronis</option>
+        <option>Rehabilitasi</option>
+      </select>
+      <select id="nurseFilterCity" onchange="filterNurses()">
+        <option value="">Semua Kota</option>
+        <option>Bogor</option>
+        <option>Depok</option>
+        <option>Tangerang</option>
+        <option>Jakarta</option>
+        <option>Bekasi</option>
+      </select>
+    </div>
+    <div class="nurse-list" id="publicNurseList"></div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════
+  PAGE: PUBLIC DONATE
+═══════════════════════════════════════ -->
+<div id="page-donate-public" class="page">
+  <div class="wrap" style="padding-top:40px;padding-bottom:60px">
+    <div style="margin-bottom:28px">
+      <h2>Project Donasi</h2>
+      <p>Pilih project yang ingin Anda dukung. Setiap donasi memberi dampak nyata.</p>
+    </div>
+    <div class="proj-grid" id="publicDonateList"></div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════
+  SUPABASE SDK
+═══════════════════════════════════════ -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<!-- ═══════════════════════════════════════
+  SCRIPT
+═══════════════════════════════════════ -->
+<script>
+/* ───────────────────────────
+   SUPABASE CONFIG
+   ⚠️  GANTI dua baris di bawah ini dengan nilai dari:
+   Supabase Dashboard → Settings → API
+─────────────────────────── */
+const SUPABASE_URL = 'https://snytxynfaavushieyvdu.supabase.co';
+const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InNueXR4eW5mYWF2dXNoaWV5dmR1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODIzNjc1NjcsImV4cCI6MjA5Nzk0MzU2N30.kXMz44ZX5zv5vZoCuHeLa-QZDR7MCZ63yrZL7UV3V8E';
+const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+/* ───────────────────────────
+   STATE
+─────────────────────────── */
+let currentUser    = null;   // auth user dari Supabase
+let currentProfile = null;   // data profil dari tabel profiles
+let registerRole   = 'patient';
+
+// Cache data (diisi saat load)
+let DB = { nurses:[], projects:[], bookings:[], donations:[] };
+
+/* ───────────────────────────
+   INIT — cek session & load data
+─────────────────────────── */
+async function init() {
+  // Cek apakah user sudah login
+  const { data:{ session } } = await sb.auth.getSession();
+  if(session) {
+    currentUser = session.user;
+    await loadProfile();
+    updateHeader();
+  }
+  // Load data publik
+  await Promise.all([ loadProjects(), loadNurses() ]);
+  renderLanding();
+
+  // Listen perubahan auth
+  sb.auth.onAuthStateChange(async (event, session) => {
+    if(event === 'SIGNED_IN') {
+      currentUser = session.user;
+      await loadProfile();
+      updateHeader();
+    } else if(event === 'SIGNED_OUT') {
+      currentUser = null; currentProfile = null;
+      updateHeader();
+    }
+  });
+}
+
+/* ───────────────────────────
+   LOAD DATA DARI SUPABASE
+─────────────────────────── */
+async function loadProjects() {
+  const { data, error } = await sb.from('projects').select('*').eq('status','active').order('created_at',{ascending:false});
+  if(data) DB.projects = data.map(p => ({
+    id: p.id, title: p.title, desc: p.description, emoji: p.emoji,
+    target: p.target_amount, raised: p.raised_amount, donors: p.donor_count,
+    daysLeft: p.days_left, category: p.category, proposerId: p.proposer_id,
+    bankInfo: p.bank_info, status: p.status
+  }));
+}
+
+async function loadNurses() {
+  const { data, error } = await sb.from('profiles').select('*').eq('role','nurse');
+  if(data) DB.nurses = data.map(n => ({
+    id: n.id, first: n.first_name, last: n.last_name,
+    city: n.city, spec: n.spec, edu: n.education,
+    exp: n.experience_years, str: n.str_number, sip: n.sip_number,
+    rating: n.rating||0, reviews: n.review_count||0,
+    price: n.price_per_visit||200000, available: n.is_available,
+    emoji: n.emoji||'👩‍⚕️'
+  }));
+}
+
+async function loadProfile() {
+  if(!currentUser) return;
+  const { data, error } = await sb.from('profiles').select('*').eq('id', currentUser.id).single();
+  if(data) {
+    currentProfile = data;
+    // Map ke format internal yang sudah dipakai di semua fungsi
+    currentProfile.first = data.first_name;
+    currentProfile.last  = data.last_name;
+    currentProfile.role  = data.role;
+    currentProfile.phone = data.phone;
+    currentProfile.city  = data.city;
+    currentProfile.spec  = data.spec;
+    currentProfile.edu   = data.education;
+    currentProfile.exp   = data.experience_years;
+    currentProfile.str   = data.str_number;
+    currentProfile.sip   = data.sip_number;
+    currentProfile.price = data.price_per_visit;
+    currentProfile.available = data.is_available;
+    currentProfile.rating    = data.rating;
+    currentProfile.reviews   = data.review_count;
+    currentProfile.emoji     = data.emoji||'👩‍⚕️';
+    currentProfile.org       = data.org_name;
+    currentProfile.orgCat    = data.org_category;
+    currentProfile.bank      = data.bank_info;
+  }
+}
+
+async function loadMyBookings() {
+  if(!currentProfile) return [];
+  let query;
+  if(currentProfile.role === 'patient') {
+    query = sb.from('bookings').select('*, nurse:nurse_id(first_name,last_name,spec,phone)').eq('patient_id', currentProfile.id).order('created_at',{ascending:false});
+  } else {
+    query = sb.from('bookings').select('*, patient:patient_id(first_name,last_name,city)').eq('nurse_id', currentProfile.id).order('created_at',{ascending:false});
+  }
+  const { data } = await query;
+  return (data||[]).map(b => ({
+    id: b.id,
+    patientId: b.patient_id, nurseId: b.nurse_id,
+    date: b.visit_date, time: b.visit_time,
+    service: b.service, status: b.status, note: b.note,
+    nurseName: b.nurse ? b.nurse.first_name+' '+b.nurse.last_name : '',
+    nurseSpec: b.nurse ? b.nurse.spec : '',
+    nursePhone: b.nurse ? b.nurse.phone : '',
+    patientName: b.patient ? b.patient.first_name+' '+b.patient.last_name : '',
+    patientCity: b.patient ? b.patient.city : '',
+  }));
+}
+
+async function loadMyDonations() {
+  if(!currentProfile) return [];
+  const { data } = await sb.from('donations')
+    .select('*, project:project_id(title,emoji)')
+    .eq('user_id', currentProfile.id)
+    .order('created_at',{ascending:false});
+  return (data||[]).map(d => ({
+    id: d.id, projectId: d.project_id, amount: d.amount,
+    method: d.payment_method, date: d.created_at?.split('T')[0]||'',
+    projectTitle: d.project ? d.project.title : '?',
+    projectEmoji: d.project ? d.project.emoji : '📋',
+    status: d.status
+  }));
+}
+
+async function loadMyProjects() {
+  if(!currentProfile) return [];
+  const { data } = await sb.from('projects')
+    .select('*')
+    .eq('proposer_id', currentProfile.id)
+    .order('created_at',{ascending:false});
+  return (data||[]).map(p => ({
+    id: p.id, title: p.title, desc: p.description, emoji: p.emoji,
+    target: p.target_amount, raised: p.raised_amount, donors: p.donor_count,
+    daysLeft: p.days_left, category: p.category, status: p.status
+  }));
+}
+
+async function loadDonationsForMyProjects() {
+  if(!currentProfile) return [];
+  // Ambil project milik proposer dulu
+  const { data: projs } = await sb.from('projects').select('id').eq('proposer_id', currentProfile.id);
+  if(!projs || projs.length === 0) return [];
+  const ids = projs.map(p=>p.id);
+  const { data } = await sb.from('donations')
+    .select('*, project:project_id(title), donor:user_id(first_name,last_name)')
+    .in('project_id', ids)
+    .order('created_at',{ascending:false});
+  return (data||[]).map(d => ({
+    id: d.id, projectId: d.project_id, amount: d.amount,
+    method: d.payment_method, date: d.created_at?.split('T')[0]||'',
+    projectTitle: d.project ? d.project.title : '?',
+    donorName: d.is_anonymous ? 'Anonim' : (d.donor ? d.donor.first_name+' '+d.donor.last_name : 'Anonim'),
+    status: d.status
+  }));
+}
+
+/* ───────────────────────────
+   PAGE NAVIGATION
+─────────────────────────── */
+function showPage(name) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  const el = document.getElementById('page-' + name);
+  if(el) {
+    el.classList.add('active');
+    window.scrollTo(0,0);
+  }
+  if(name === 'landing') renderLanding();
+  if(name === 'nurses-public') renderPublicNurses();
+  if(name === 'donate-public') renderPublicDonate();
+  if(name === 'dashboard') renderDashboard();
+}
+
+function scrollToSection(id) {
+  showPage('landing');
+  setTimeout(() => {
+    const el = document.getElementById(id);
+    if(el) el.scrollIntoView({behavior:'smooth'});
+  }, 100);
+}
+
+/* ───────────────────────────
+   AUTH
+─────────────────────────── */
+function setRegRole(role, btn) {
+  registerRole = role;
+  document.querySelectorAll('.role-tab').forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('nurseExtraReg').style.display = role === 'nurse' ? 'block' : 'none';
+  document.getElementById('proposerExtraReg').style.display = role === 'proposer' ? 'block' : 'none';
+}
+
+function showRegisterAs(role) {
+  showPage('register');
+  const tabs = document.querySelectorAll('.role-tab');
+  const map = {patient:0, nurse:1, donor:2, proposer:3};
+  tabs.forEach(t => t.classList.remove('active'));
+  if(tabs[map[role]]) tabs[map[role]].classList.add('active');
+  registerRole = role;
+  document.getElementById('nurseExtraReg').style.display = role === 'nurse' ? 'block' : 'none';
+  document.getElementById('proposerExtraReg').style.display = role === 'proposer' ? 'block' : 'none';
+}
+
+async function doRegister() {
+  const first = document.getElementById('regFirst').value.trim();
+  const last  = document.getElementById('regLast').value.trim();
+  const email = document.getElementById('regEmail').value.trim();
+  const phone = document.getElementById('regPhone').value.trim();
+  const city  = document.getElementById('regCity').value.trim();
+  const pass  = document.getElementById('regPass').value;
+  if(!first || !email || !pass) { toast('Lengkapi nama, email, dan password','error'); return; }
+  if(pass.length < 6) { toast('Password minimal 6 karakter','error'); return; }
+
+  // Extra fields
+  const meta = { first_name:first, last_name:last, role:registerRole, phone, city };
+  if(registerRole === 'nurse') {
+    meta.spec = document.getElementById('regSpec').value;
+    meta.education = document.getElementById('regEdu').value;
+    meta.experience_years = parseInt(document.getElementById('regExp').value)||0;
+    meta.str_number = document.getElementById('regStr').value;
+    meta.sip_number = document.getElementById('regSip').value;
+    meta.price_per_visit = 200000;
+    meta.is_available = true;
+    meta.emoji = '👩‍⚕️';
+  }
+  if(registerRole === 'proposer') {
+    meta.org_name = document.getElementById('regOrg').value;
+    meta.org_category = document.getElementById('regOrgCat').value;
+    meta.bank_info = document.getElementById('regBank').value;
+  }
+
+  toast('Mendaftarkan akun...');
+  const { data, error } = await sb.auth.signUp({
+    email, password: pass,
+    options: { data: meta }
+  });
+  if(error) { toast(error.message,'error'); return; }
+  toast('Akun berhasil dibuat! Selamat datang, '+first,'success');
+  await loadProfile();
+  showPage('dashboard');
+}
+
+async function doLogin() {
+  const email = document.getElementById('loginEmail').value.trim();
+  const pass  = document.getElementById('loginPass').value;
+  if(!email || !pass) { toast('Isi email dan password','error'); return; }
+  toast('Sedang masuk...');
+  const { data, error } = await sb.auth.signInWithPassword({ email, password: pass });
+  if(error) { toast('Email atau password salah','error'); return; }
+  await loadProfile();
+  updateHeader();
+  toast('Selamat datang kembali, '+currentProfile.first,'success');
+  showPage('dashboard');
+}
+
+async function logout() {
+  await sb.auth.signOut();
+  currentUser = null; currentProfile = null;
+  DB.bookings = []; DB.donations = [];
+  updateHeader();
+  toast('Berhasil keluar');
+  showPage('landing');
+}
+
+function updateHeader() {
+  const authBtn = document.getElementById('authButtons');
+  const chip    = document.getElementById('userChip');
+  if(currentProfile) {
+    authBtn.style.display = 'none';
+    chip.style.display = 'flex';
+    document.getElementById('headerAva').textContent  = currentProfile.first[0].toUpperCase();
+    document.getElementById('headerName').textContent = currentProfile.first;
+  } else {
+    authBtn.style.display = 'flex';
+    chip.style.display    = 'none';
+  }
+}
+
+/* ───────────────────────────
+   LANDING RENDER
+─────────────────────────── */
+function renderLanding() {
+  // Projects (3 max)
+  const projCont = document.getElementById('landingProjects');
+  if(projCont) {
+    projCont.innerHTML = DB.projects.slice(0,3).map(p => projCard(p)).join('');
+  }
+  // Nurses (3 max)
+  const nurseCont = document.getElementById('landingNurses');
+  if(nurseCont) {
+    nurseCont.innerHTML = DB.nurses.filter(n=>n.available).slice(0,3).map(n => smallNurseCard(n)).join('');
+  }
+}
+
+function projCard(p) {
+  const pct = Math.min(100, Math.round(p.raised/p.target*100));
+  return `<div class="proj-card">
+    <div class="proj-img" style="background:${projColor(p.category)}">${p.emoji}</div>
+    <div class="proj-body">
+      <h3>${p.title}</h3>
+      <p>${p.desc}</p>
+      <div class="progress-bar"><div class="progress-fill" style="width:${pct}%"></div></div>
+      <div class="proj-meta">
+        <span><strong>Rp ${fmtNum(p.raised)}</strong> terkumpul</span>
+        <span>${pct}%</span>
+      </div>
+      <div class="proj-meta">
+        <span>${p.donors} donatur</span>
+        <span>${p.daysLeft} hari lagi</span>
+      </div>
+      <button class="btn btn-accent btn-sm" style="width:100%" onclick="openDonateModal(${p.id})">Donasi Sekarang</button>
+    </div>
+  </div>`;
+}
+
+function smallNurseCard(n) {
+  return `<div class="nurse-card">
+    <div class="nurse-head">
+      <div class="nurse-ava">${n.emoji||'👩‍⚕️'}</div>
+      <div class="nurse-info">
+        <h3>${n.first} ${n.last}</h3>
+        <div class="nurse-rating">⭐ ${n.rating} (${n.reviews} ulasan)</div>
+      </div>
+    </div>
+    <div class="nurse-tags">
+      <span class="tag">${n.spec}</span>
+      <span class="tag">${n.city}</span>
+      <span class="tag">${n.exp} th pengalaman</span>
+    </div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:4px">
+      <span style="font-family:var(--font-d);font-weight:700;color:var(--primary)">Rp ${fmtNum(n.price)}/kunjungan</span>
+      <span class="available">● Tersedia</span>
+    </div>
+    <button class="btn btn-outline btn-sm" onclick="openBookingModal(${n.id})" style="width:100%;margin-top:8px">Pesan Sekarang</button>
+  </div>`;
+}
+
+function projColor(cat) {
+  const m = {Lansia:'#FFF3E0',Medis:'#E8F5E9','Ibu & Bayi':'#FCE4EC',Pendidikan:'#E3F2FD',Alat:'#E8EAF6',Rehabilitasi:'#F3E5F5'};
+  return m[cat]||'#EEE';
+}
+
+/* ───────────────────────────
+   PUBLIC NURSES
+─────────────────────────── */
+function renderPublicNurses() {
+  const list = document.getElementById('publicNurseList');
+  if(list) list.innerHTML = DB.nurses.map(n => nurseCardFull(n)).join('');
+}
+
+function filterNurses() {
+  const q = document.getElementById('nurseSearchInput').value.toLowerCase();
+  const spec = document.getElementById('nurseFilterSpec').value;
+  const city = document.getElementById('nurseFilterCity').value;
+  const filtered = DB.nurses.filter(n => {
+    const matchQ = !q || (n.first+' '+n.last+' '+n.spec).toLowerCase().includes(q);
+    const matchSpec = !spec || n.spec === spec;
+    const matchCity = !city || n.city === city;
+    return matchQ && matchSpec && matchCity;
+  });
+  const list = document.getElementById('publicNurseList');
+  if(list) list.innerHTML = filtered.length ? filtered.map(n => nurseCardFull(n)).join('') : '<p style="color:var(--ink-soft);grid-column:1/-1">Tidak ada perawat yang sesuai filter.</p>';
+}
+
+function nurseCardFull(n) {
+  return `<div class="nurse-card-full">
+    <div class="ncf-head">
+      <div class="ncf-ava" style="font-size:2rem">${n.emoji||'👩‍⚕️'}</div>
+      <div>
+        <div class="ncf-name">${n.first} ${n.last}</div>
+        <div class="ncf-spec">${n.spec} · ${n.city}</div>
+        <div class="ncf-spec" style="font-size:.78rem">${n.edu||''}</div>
+        <div class="ncf-rating">⭐ ${n.rating} · ${n.reviews} ulasan · ${n.exp} th pengalaman</div>
+        ${n.available ? '<span style="color:var(--green);font-size:.78rem;font-weight:700">● Tersedia</span>' : '<span style="color:var(--red);font-size:.78rem;font-weight:700">● Tidak Tersedia</span>'}
+      </div>
+    </div>
+    <div style="display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap">
+      ${n.str ? `<span class="tag">STR: ${n.str}</span>` : ''}
+      ${n.sip ? `<span class="tag">SIP: ${n.sip}</span>` : ''}
+    </div>
+    <div class="ncf-meta">
+      <div class="ncf-meta-item"><div class="val">⭐ ${n.rating}</div><div class="lbl">Rating</div></div>
+      <div class="ncf-meta-item"><div class="val">${n.exp} th</div><div class="lbl">Pengalaman</div></div>
+      <div class="ncf-meta-item"><div class="val">Rp ${fmtNum(n.price)}</div><div class="lbl">Per kunjungan</div></div>
+    </div>
+    <div class="ncf-actions">
+      <button class="btn btn-primary btn-sm" onclick="openBookingModal(${n.id})" ${!n.available?'disabled style="opacity:.5;cursor:not-allowed"':''}>📅 Pesan</button>
+      <button class="btn btn-outline btn-sm" onclick="openNurseProfile(${n.id})">👁 Profil</button>
+    </div>
+  </div>`;
+}
+
+/* ───────────────────────────
+   PUBLIC DONATE
+─────────────────────────── */
+function renderPublicDonate() {
+  const list = document.getElementById('publicDonateList');
+  if(list) list.innerHTML = DB.projects.map(p => projCard(p)).join('');
+}
+
+/* ───────────────────────────
+   DASHBOARD
+─────────────────────────── */
+async function renderDashboard() {
+  if(!currentProfile) { showPage('login'); return; }
+  const u = currentProfile;
+  document.getElementById('sidebarAva').textContent  = u.first[0].toUpperCase();
+  document.getElementById('sidebarName').textContent = u.first + ' ' + u.last;
+  document.getElementById('sidebarRole').textContent = roleLabel(u.role);
+
+  const nav  = document.getElementById('sidebarNav');
+  const main = document.getElementById('dashMain');
+  main.innerHTML = '<div style="padding:40px;text-align:center;color:var(--ink-soft)">Memuat data...</div>';
+
+  if(u.role === 'patient') {
+    const [bookings, donations] = await Promise.all([loadMyBookings(), loadMyDonations()]);
+    nav.innerHTML = navLinks([
+      {id:'overview',    icon:'🏠', label:'Beranda'},
+      {id:'find-nurse',  icon:'🔍', label:'Cari Perawat'},
+      {id:'my-bookings', icon:'📅', label:'Pesanan Saya'},
+      {id:'my-donations',icon:'💛', label:'Donasi Saya'},
+      {id:'profile',     icon:'👤', label:'Profil'},
+    ]);
+    main.innerHTML = patientDash(u, bookings, donations);
+
+  } else if(u.role === 'nurse') {
+    const bookings = await loadMyBookings();
+    nav.innerHTML = navLinks([
+      {id:'overview',    icon:'🏠', label:'Beranda'},
+      {id:'my-schedule', icon:'📅', label:'Jadwal Saya'},
+      {id:'my-patients', icon:'🏥', label:'Pasien Saya'},
+      {id:'earnings',    icon:'💰', label:'Pendapatan'},
+      {id:'profile',     icon:'👤', label:'Profil'},
+    ]);
+    main.innerHTML = nurseDash(u, bookings);
+
+  } else if(u.role === 'proposer') {
+    const [myProjects, donationsIn] = await Promise.all([loadMyProjects(), loadDonationsForMyProjects()]);
+    nav.innerHTML = navLinks([
+      {id:'overview',           icon:'🏠', label:'Beranda'},
+      {id:'my-projects',        icon:'📋', label:'Project Saya'},
+      {id:'create-project',     icon:'➕', label:'Buat Project'},
+      {id:'donations-received', icon:'💰', label:'Donasi Masuk'},
+      {id:'profile',            icon:'👤', label:'Profil'},
+    ]);
+    main.innerHTML = proposerDash(u, myProjects, donationsIn);
+
+  } else {
+    const donations = await loadMyDonations();
+    nav.innerHTML = navLinks([
+      {id:'overview',     icon:'🏠', label:'Beranda'},
+      {id:'projects',     icon:'📋', label:'Project Donasi'},
+      {id:'my-donations', icon:'💛', label:'Riwayat Donasi'},
+      {id:'impact',       icon:'🌱', label:'Dampak Saya'},
+      {id:'profile',      icon:'👤', label:'Profil'},
+    ]);
+    main.innerHTML = donorDash(u, donations);
+  }
+  activateDashSection('overview');
+}
+
+function navLinks(items) {
+  return items.map(i => `<a href="#" onclick="activateDashSection('${i.id}');return false"><span class="icon">${i.icon}</span>${i.label}</a>`).join('');
+}
+
+function activateDashSection(id) {
+  document.querySelectorAll('.sidebar-nav a').forEach(a => {
+    a.classList.toggle('active', a.getAttribute('onclick').includes("'"+id+"'"));
+  });
+  document.querySelectorAll('.dash-section').forEach(s => s.classList.remove('active'));
+  const sec = document.getElementById('ds-'+id);
+  if(sec) sec.classList.add('active');
+}
+
+/* ── PATIENT DASHBOARD ── */
+function patientDash(u, myBookings=[], myDonations=[]) {
+  const totalDon = myDonations.reduce((s,d) => s+d.amount, 0);
+  return `
+  <div class="dash-header"><h2>Halo, ${u.first} 👋</h2><p>Dashboard pasien Anda</p></div>
+
+  <div class="dash-section active" id="ds-overview">
+    <div class="dash-grid-3">
+      <div class="kpi"><div class="kpi-label">Pesanan Aktif</div><div class="kpi-val">${myBookings.filter(b=>b.status==='confirmed').length}</div><div class="kpi-sub">kunjungan dijadwalkan</div></div>
+      <div class="kpi"><div class="kpi-label">Total Pesanan</div><div class="kpi-val">${myBookings.length}</div><div class="kpi-sub">sejak bergabung</div></div>
+      <div class="kpi"><div class="kpi-label">Total Donasi</div><div class="kpi-val">Rp ${fmtNum(totalDon)}</div><div class="kpi-sub">${myDonations.length} transaksi</div></div>
+    </div>
+    <div class="card-section">
+      <div class="card-section-head"><h3>Pesanan Terbaru</h3><button class="btn btn-outline btn-sm" onclick="activateDashSection('find-nurse')">+ Pesan Perawat</button></div>
+      ${myBookings.length ? `<div class="table-wrap"><table>
+        <tr><th>Perawat</th><th>Layanan</th><th>Tanggal</th><th>Status</th><th></th></tr>
+        ${myBookings.map(b => `<tr>
+            <td>${b.nurseName||'—'}</td>
+            <td>${b.service}</td>
+            <td>${b.date} ${b.time}</td>
+            <td><span class="badge ${b.status==='confirmed'?'badge-green':b.status==='completed'?'badge-blue':'badge-gray'}">${b.status==='confirmed'?'Dikonfirmasi':b.status==='completed'?'Selesai':'Pending'}</span></td>
+            <td><button class="btn btn-ghost btn-sm" onclick="openBookingDetail('${b.id}')">Detail</button></td>
+          </tr>`).join('')}
+      </table></div>` : '<p style="color:var(--ink-soft);text-align:center;padding:20px 0">Belum ada pesanan. <a href="#" onclick="activateDashSection(\'find-nurse\')">Pesan perawat sekarang →</a></p>'}
+    </div>
+    <div class="card-section">
+      <div class="card-section-head"><h3>Project Donasi Aktif</h3></div>
+      <div class="proj-grid" style="grid-template-columns:repeat(2,1fr)">${DB.projects.slice(0,2).map(p=>projCard(p)).join('')}</div>
+    </div>
+  </div>
+
+  <div class="dash-section" id="ds-find-nurse">
+    <div class="card-section-head"><h3>Temukan Perawat</h3></div>
+    <div class="nurse-search-bar">
+      <input type="text" placeholder="🔍 Cari nama..." id="dashNurseSearch" oninput="renderDashNurses()"/>
+      <select id="dashNurseSpec" onchange="renderDashNurses()">
+        <option value="">Semua Spesialisasi</option>
+        <option>Perawatan Lansia</option><option>Pasca Operasi</option>
+        <option>Ibu &amp; Bayi</option><option>Penyakit Kronis</option><option>Rehabilitasi</option>
+      </select>
+    </div>
+    <div class="nurse-list" id="dashNurseList">${DB.nurses.map(n=>nurseCardFull(n)).join('')}</div>
+  </div>
+
+  <div class="dash-section" id="ds-my-bookings">
+    <div class="card-section-head"><h3>Semua Pesanan Saya</h3></div>
+    ${myBookings.length ? `<div class="table-wrap"><table>
+      <tr><th>Perawat</th><th>Layanan</th><th>Tanggal</th><th>Jam</th><th>Status</th><th></th></tr>
+      ${myBookings.map(b => `<tr>
+          <td>${b.nurseName||'—'}</td><td>${b.service}</td>
+          <td>${b.date}</td><td>${b.time}</td>
+          <td><span class="badge ${b.status==='confirmed'?'badge-green':b.status==='completed'?'badge-blue':'badge-gray'}">${b.status}</span></td>
+          <td><button class="btn btn-ghost btn-sm" onclick="openBookingDetail('${b.id}')">Detail</button></td>
+        </tr>`).join('')}
+    </table></div>` : '<p style="color:var(--ink-soft)">Belum ada pesanan.</p>'}
+  </div>
+
+  <div class="dash-section" id="ds-my-donations">
+    <div class="card-section-head"><h3>Donasi Saya</h3><button class="btn btn-accent btn-sm" onclick="showPage('donate-public')">Donasi Lagi</button></div>
+    ${myDonations.length ? `<div class="table-wrap"><table>
+      <tr><th>Project</th><th>Nominal</th><th>Metode</th><th>Tanggal</th></tr>
+      ${myDonations.map(d => `<tr>
+          <td>${d.projectEmoji||''} ${d.projectTitle}</td>
+          <td style="font-weight:700;color:var(--accent2)">Rp ${fmtNum(d.amount)}</td>
+          <td>${d.method}</td><td>${d.date}</td>
+        </tr>`).join('')}
+    </table></div>` : '<p style="color:var(--ink-soft)">Belum ada donasi. <a href="#" onclick="showPage(\'donate-public\')">Donasi sekarang →</a></p>'}
+  </div>
+
+  <div class="dash-section" id="ds-profile">
+    ${profileSection(u)}
+  </div>`;
+}
+
+function renderDashNurses() {
+  const q = (document.getElementById('dashNurseSearch')||{}).value?.toLowerCase()||'';
+  const spec = (document.getElementById('dashNurseSpec')||{}).value||'';
+  const filtered = DB.nurses.filter(n => {
+    const matchQ = !q || (n.first+' '+n.last+' '+n.spec).toLowerCase().includes(q);
+    const matchSpec = !spec || n.spec === spec;
+    return matchQ && matchSpec;
+  });
+  const list = document.getElementById('dashNurseList');
+  if(list) list.innerHTML = filtered.map(n=>nurseCardFull(n)).join('') || '<p>Tidak ditemukan.</p>';
+}
+
+/* ── NURSE DASHBOARD ── */
+function nurseDash(u, mySchedule=[]) {
+  const income = mySchedule.filter(b=>b.status==='completed').length * (u.price||250000);
+  return `
+  <div class="dash-header"><h2>Halo, ${u.first} 👩‍⚕️</h2><p>Dashboard perawat Anda</p></div>
+
+  <div class="dash-section active" id="ds-overview">
+    <div class="dash-grid-3">
+      <div class="kpi"><div class="kpi-label">Pesanan Aktif</div><div class="kpi-val">${mySchedule.filter(b=>b.status==='confirmed').length}</div><div class="kpi-sub">kunjungan terjadwal</div></div>
+      <div class="kpi"><div class="kpi-label">Total Selesai</div><div class="kpi-val">${mySchedule.filter(b=>b.status==='completed').length}</div><div class="kpi-sub">kunjungan berhasil</div></div>
+      <div class="kpi"><div class="kpi-label">Pendapatan</div><div class="kpi-val">Rp ${fmtNum(income)}</div><div class="kpi-sub">total terkonfirmasi</div></div>
+    </div>
+    <div class="card-section">
+      <div class="card-section-head"><h3>Status Ketersediaan</h3></div>
+      <div style="display:flex;align-items:center;gap:16px;padding:8px 0">
+        <span style="font-size:.9rem;font-weight:600;color:var(--ink)">Saat ini:</span>
+        <span id="availBadge" class="badge ${u.available?'badge-green':'badge-red'}">${u.available?'Tersedia':'Tidak Tersedia'}</span>
+        <button class="btn btn-outline btn-sm" onclick="toggleAvailable()">Ubah Status</button>
+      </div>
+    </div>
+    <div class="card-section">
+      <div class="card-section-head"><h3>Pesanan Terbaru</h3></div>
+      ${mySchedule.length ? `<div class="table-wrap"><table>
+        <tr><th>Pasien</th><th>Layanan</th><th>Tanggal</th><th>Status</th><th></th></tr>
+        ${mySchedule.map(b => `<tr>
+            <td>${b.patientName||'—'}</td><td>${b.service}</td><td>${b.date} ${b.time}</td>
+            <td><span class="badge ${b.status==='confirmed'?'badge-green':b.status==='completed'?'badge-blue':'badge-yellow'}">${b.status}</span></td>
+            <td>${b.status==='confirmed'?`<button class="btn btn-success btn-sm" onclick="completeBooking('${b.id}')">Selesai</button>`:'—'}</td>
+          </tr>`).join('')}
+      </table></div>` : '<p style="color:var(--ink-soft);text-align:center;padding:16px 0">Belum ada pesanan masuk.</p>'}
+    </div>
+  </div>
+
+  <div class="dash-section" id="ds-my-schedule">
+    <div class="card-section-head"><h3>Jadwal Saya</h3></div>
+    ${mySchedule.length ? `<div class="table-wrap"><table>
+      <tr><th>Pasien</th><th>Layanan</th><th>Tanggal</th><th>Jam</th><th>Catatan</th><th>Status</th></tr>
+      ${mySchedule.map(b=>`<tr>
+          <td>${b.patientName||'—'}</td><td>${b.service}</td><td>${b.date}</td><td>${b.time}</td>
+          <td style="font-size:.8rem;color:var(--ink-soft)">${b.note||'—'}</td>
+          <td><span class="badge ${b.status==='confirmed'?'badge-green':b.status==='completed'?'badge-blue':'badge-yellow'}">${b.status}</span></td>
+        </tr>`).join('')}
+    </table></div>` : '<p style="color:var(--ink-soft)">Jadwal masih kosong.</p>'}
+  </div>
+
+  <div class="dash-section" id="ds-my-patients">
+    <div class="card-section-head"><h3>Pasien Saya</h3></div>
+    <div class="dash-grid-2">
+      ${[...new Map(mySchedule.map(b=>[b.patientId, b])).values()].map(b=>{
+        const count = mySchedule.filter(s=>s.patientId===b.patientId).length;
+        return `<div class="kpi" style="border:1.5px solid var(--border)">
+          <div style="display:flex;align-items:center;gap:12px;margin-bottom:8px">
+            <div class="sidebar-ava" style="width:40px;height:40px;font-size:.9rem">${(b.patientName||'?')[0]}</div>
+            <div><div style="font-weight:700;color:var(--primary)">${b.patientName||'—'}</div><div style="font-size:.8rem;color:var(--ink-soft)">${b.patientCity||''}</div></div>
+          </div>
+          <div class="kpi-sub">${count} kunjungan total</div>
+        </div>`;
+      }).join('')||'<p style="color:var(--ink-soft)">Belum ada pasien.</p>'}
+    </div>
+  </div>
+
+  <div class="dash-section" id="ds-earnings">
+    <div class="card-section-head"><h3>Pendapatan</h3></div>
+    <div class="dash-grid-2" style="margin-bottom:24px">
+      <div class="kpi"><div class="kpi-label">Bulan Ini</div><div class="kpi-val">Rp ${fmtNum(income)}</div></div>
+      <div class="kpi"><div class="kpi-label">Kunjungan Selesai</div><div class="kpi-val">${mySchedule.filter(b=>b.status==='completed').length}</div></div>
+    </div>
+    <div class="card-section">
+      <div class="card-section-head"><h3>Riwayat</h3></div>
+      <div class="table-wrap"><table>
+        <tr><th>Tanggal</th><th>Pasien</th><th>Layanan</th><th>Nominal</th></tr>
+        ${mySchedule.filter(b=>b.status==='completed').map(b=>`
+          <tr><td>${b.date}</td><td>${b.patientName||'—'}</td><td>${b.service}</td><td style="font-weight:700;color:var(--green)">Rp ${fmtNum(u.price||250000)}</td></tr>`
+        ).join('')||'<tr><td colspan="4" style="color:var(--ink-soft);text-align:center">Belum ada pendapatan</td></tr>'}
+      </table></div>
+    </div>
+  </div>
+
+  <div class="dash-section" id="ds-profile">${profileSection(u)}</div>`;
+}
+
+/* ── PROPOSER DASHBOARD ── */
+function proposerDash(u, myProjects=[], myDonations=[]) {
+  const totalRaised = myProjects.reduce((s,p)=>s+p.raised,0);
+  const totalDonors = myProjects.reduce((s,p)=>s+p.donors,0);
+
+  return `
+  <div class="dash-header"><h2>Halo, ${u.first} 📋</h2><p>${u.org ? u.org+' · ' : ''}Dashboard Pengaju Donasi</p></div>
+
+  <div class="dash-section active" id="ds-overview">
+    <div class="dash-grid-3">
+      <div class="kpi"><div class="kpi-label">Project Aktif</div><div class="kpi-val">${myProjects.length}</div><div class="kpi-sub">project saya</div></div>
+      <div class="kpi"><div class="kpi-label">Total Terkumpul</div><div class="kpi-val">Rp ${fmtNum(totalRaised)}</div><div class="kpi-sub">dari semua project</div></div>
+      <div class="kpi"><div class="kpi-label">Total Donatur</div><div class="kpi-val">${totalDonors}</div><div class="kpi-sub">orang berdonasi</div></div>
+    </div>
+    ${myProjects.length === 0 ? `
+    <div class="card-section" style="text-align:center;padding:40px">
+      <div style="font-size:3rem;margin-bottom:12px">📋</div>
+      <h3 style="margin-bottom:8px">Belum Ada Project</h3>
+      <p style="margin-bottom:20px">Buat project donasi pertama Anda dan mulai kumpulkan dukungan.</p>
+      <button class="btn btn-accent" onclick="activateDashSection('create-project')">➕ Buat Project Sekarang</button>
+    </div>` : `
+    <div class="card-section">
+      <div class="card-section-head"><h3>Project Saya</h3><button class="btn btn-accent btn-sm" onclick="activateDashSection('create-project')">➕ Buat Project Baru</button></div>
+      <div class="proj-grid" style="grid-template-columns:repeat(2,1fr)">${myProjects.map(p=>projCard(p)).join('')}</div>
+    </div>`}
+  </div>
+
+  <div class="dash-section" id="ds-my-projects">
+    <div class="card-section-head"><h3>Semua Project Saya</h3><button class="btn btn-accent btn-sm" onclick="activateDashSection('create-project')">➕ Buat Baru</button></div>
+    ${myProjects.length ? `
+    <div class="table-wrap"><table>
+      <tr><th>Judul</th><th>Target</th><th>Terkumpul</th><th>Donatur</th><th>Sisa Hari</th><th>Status</th><th></th></tr>
+      ${myProjects.map(p=>{
+        const pct=Math.min(100,Math.round(p.raised/p.target*100));
+        return `<tr>
+          <td style="font-weight:600">${p.emoji} ${p.title}</td>
+          <td>Rp ${fmtNum(p.target)}</td>
+          <td style="color:var(--accent2);font-weight:700">Rp ${fmtNum(p.raised)}</td>
+          <td>${p.donors}</td>
+          <td>${p.daysLeft} hari</td>
+          <td><span class="badge ${pct>=100?'badge-blue':p.daysLeft<=5?'badge-red':'badge-green'}">${pct>=100?'Tercapai':p.daysLeft<=5?'Segera Berakhir':'Aktif'}</span></td>
+          <td><button class="btn btn-ghost btn-sm" onclick="openEditProject(${p.id})">Edit</button></td>
+        </tr>`;
+      }).join('')}
+    </table></div>` : '<p style="color:var(--ink-soft)">Belum ada project. <a href="#" onclick="activateDashSection(\'create-project\')">Buat sekarang →</a></p>'}
+  </div>
+
+  <div class="dash-section" id="ds-create-project">
+    <div class="card-section">
+      <div class="card-section-head"><h3>Buat Project Donasi Baru</h3></div>
+      <div style="max-width:600px">
+        <div class="form-group"><label>Judul Project</label><input type="text" id="newProjTitle" placeholder="Contoh: Bantuan Perawatan Lansia di Bogor"/></div>
+        <div class="form-group"><label>Deskripsi Project</label>
+          <textarea id="newProjDesc" rows="4" placeholder="Ceritakan tujuan project, siapa yang akan dibantu, dan bagaimana dana akan digunakan..."></textarea>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label>Kategori</label>
+            <select id="newProjCat">
+              <option>Lansia</option><option>Medis</option><option>Ibu & Bayi</option>
+              <option>Pendidikan</option><option>Alat</option><option>Rehabilitasi</option><option>Lainnya</option>
+            </select>
+          </div>
+          <div class="form-group"><label>Ikon / Emoji Project</label>
+            <input type="text" id="newProjEmoji" placeholder="misal: 🏥" maxlength="4" style="font-size:1.5rem"/>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label>Target Dana (Rp)</label><input type="number" id="newProjTarget" placeholder="10000000" min="1000000"/></div>
+          <div class="form-group"><label>Durasi (hari)</label><input type="number" id="newProjDays" placeholder="30" min="7" max="90"/></div>
+        </div>
+        <div class="form-group"><label>Rekening Penerima Dana</label>
+          <input type="text" id="newProjBank" value="${u.bank||''}" placeholder="BCA 1234567890 a.n. Nama"/></div>
+        <div style="background:rgba(242,165,65,.08);border:1.5px solid var(--accent);border-radius:var(--r-md);padding:14px;margin-bottom:20px">
+          <div style="font-size:.82rem;font-weight:700;color:var(--accent2);margin-bottom:4px">ℹ️ Informasi Review</div>
+          <div style="font-size:.82rem;color:var(--ink-soft)">Project Anda akan ditinjau oleh tim Akemat Foundation sebelum dipublikasikan. Proses review biasanya memakan waktu 1–3 hari kerja.</div>
+        </div>
+        <div style="display:flex;gap:10px">
+          <button class="btn btn-accent" onclick="submitNewProject()">📤 Ajukan Project</button>
+          <button class="btn btn-ghost" onclick="clearProjectForm()">Reset</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="dash-section" id="ds-donations-received">
+    <div class="card-section-head"><h3>Donasi Masuk</h3></div>
+    ${myDonations.length ? `<div class="table-wrap"><table>
+      <tr><th>Donatur</th><th>Project</th><th>Nominal</th><th>Metode</th><th>Tanggal</th></tr>
+      ${myDonations.map(d=>`<tr>
+          <td>${d.donorName||'Anonim'}</td>
+          <td>${d.projectTitle}</td>
+          <td style="font-weight:700;color:var(--green)">Rp ${fmtNum(d.amount)}</td>
+          <td>${d.method}</td><td>${d.date}</td>
+        </tr>`).join('')}
+    </table></div>` : '<p style="color:var(--ink-soft)">Belum ada donasi masuk untuk project Anda.</p>'}
+  </div>
+
+  <div class="dash-section" id="ds-profile">${profileSection(u)}</div>`;
+}
+
+async function submitNewProject() {
+  if(!currentProfile) return;
+  const title  = document.getElementById('newProjTitle').value.trim();
+  const desc   = document.getElementById('newProjDesc').value.trim();
+  const cat    = document.getElementById('newProjCat').value;
+  const emoji  = document.getElementById('newProjEmoji').value.trim() || '📋';
+  const target = parseInt(document.getElementById('newProjTarget').value)||0;
+  const days   = parseInt(document.getElementById('newProjDays').value)||30;
+  const bank   = document.getElementById('newProjBank').value.trim();
+  if(!title) { toast('Isi judul project dulu','error'); return; }
+  if(!desc)  { toast('Isi deskripsi project dulu','error'); return; }
+  if(target < 1000000) { toast('Target minimal Rp 1.000.000','error'); return; }
+  toast('Menyimpan project...');
+  const { data, error } = await sb.from('projects').insert({
+    proposer_id: currentProfile.id,
+    title, description: desc, emoji,
+    target_amount: target, days_left: days,
+    category: cat, bank_info: bank, status: 'review'
+  }).select().single();
+  if(error) { toast('Gagal menyimpan: '+error.message,'error'); return; }
+  clearProjectForm();
+  toast('Project berhasil diajukan! Sedang dalam proses review.','success');
+  renderDashboard();
+}
+
+function clearProjectForm() {
+  ['newProjTitle','newProjDesc','newProjEmoji','newProjTarget','newProjDays'].forEach(id=>{
+    const el = document.getElementById(id);
+    if(el) el.value = '';
+  });
+}
+
+function openEditProject(projId) {
+  const p = DB.projects.find(pr=>pr.id===projId);
+  if(!p) return;
+  document.getElementById('modalContent').innerHTML = `
+    <h3>Edit Project</h3>
+    <p class="sub" style="margin-bottom:20px">${p.title}</p>
+    <div class="form-group"><label>Judul</label><input id="editTitle" value="${p.title}"/></div>
+    <div class="form-group"><label>Deskripsi</label><textarea id="editDesc" rows="3">${p.desc}</textarea></div>
+    <div class="form-row">
+      <div class="form-group"><label>Target (Rp)</label><input type="number" id="editTarget" value="${p.target}"/></div>
+      <div class="form-group"><label>Sisa Hari</label><input type="number" id="editDays" value="${p.daysLeft}"/></div>
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-primary" onclick="saveEditProject(${projId})">Simpan</button>
+      <button class="btn btn-ghost" onclick="closeModal()">Batal</button>
+    </div>`;
+  openModal();
+}
+
+function saveEditProject(projId) {
+  const p = DB.projects.find(pr=>pr.id===projId);
+  if(!p) return;
+  p.title = document.getElementById('editTitle').value || p.title;
+  p.desc = document.getElementById('editDesc').value || p.desc;
+  p.target = parseInt(document.getElementById('editTarget').value)||p.target;
+  p.daysLeft = parseInt(document.getElementById('editDays').value)||p.daysLeft;
+  closeModal();
+  toast('Project berhasil diperbarui','success');
+  renderDashboard();
+}
+
+/* ── DONOR DASHBOARD ── */
+function donorDash(u, myDonations=[]) {
+  const total = myDonations.reduce((s,d)=>s+d.amount,0);
+  const projs = [...new Set(myDonations.map(d=>d.projectId))];
+  return `
+  <div class="dash-header"><h2>Halo, ${u.first} 💛</h2><p>Dashboard donatur Anda</p></div>
+
+  <div class="dash-section active" id="ds-overview">
+    <div class="dash-grid-3">
+      <div class="kpi"><div class="kpi-label">Total Donasi</div><div class="kpi-val">Rp ${fmtNum(total)}</div><div class="kpi-sub">${myDonations.length} transaksi</div></div>
+      <div class="kpi"><div class="kpi-label">Project Didukung</div><div class="kpi-val">${projs.length}</div><div class="kpi-sub">project berbeda</div></div>
+      <div class="kpi"><div class="kpi-label">Dampak</div><div class="kpi-val">${Math.floor(total/100000)}</div><div class="kpi-sub">hari kunjungan perawat</div></div>
+    </div>
+    <div class="card-section">
+      <div class="card-section-head"><h3>Donasi Terbaru</h3><button class="btn btn-accent btn-sm" onclick="activateDashSection('projects')">Donasi Baru</button></div>
+      ${myDonations.length ? `<div class="table-wrap"><table>
+        <tr><th>Project</th><th>Nominal</th><th>Metode</th><th>Tanggal</th></tr>
+        ${myDonations.map(d=>`<tr>
+            <td>${d.projectEmoji||''} ${d.projectTitle}</td>
+            <td style="font-weight:700;color:var(--accent2)">Rp ${fmtNum(d.amount)}</td>
+            <td>${d.method}</td><td>${d.date}</td>
+          </tr>`).join('')}
+      </table></div>` : '<p style="color:var(--ink-soft)">Belum ada donasi.</p>'}
+    </div>
+  </div>
+
+  <div class="dash-section" id="ds-projects">
+    <div class="card-section-head"><h3>Semua Project Donasi</h3></div>
+    <div class="proj-grid" style="grid-template-columns:repeat(2,1fr)">${DB.projects.map(p=>projCard(p)).join('')}</div>
+  </div>
+
+  <div class="dash-section" id="ds-my-donations">
+    <div class="card-section-head"><h3>Riwayat Donasi</h3></div>
+    ${myDonations.length ? `<div class="table-wrap"><table>
+      <tr><th>Project</th><th>Nominal</th><th>Metode</th><th>Tanggal</th></tr>
+      ${myDonations.map(d=>`<tr>
+          <td>${d.projectEmoji||''} ${d.projectTitle}</td>
+          <td style="font-weight:700;color:var(--accent2)">Rp ${fmtNum(d.amount)}</td>
+          <td>${d.method}</td><td>${d.date}</td>
+        </tr>`).join('')}
+    </table></div>` : '<p style="color:var(--ink-soft)">Belum ada donasi.</p>'}
+  </div>
+
+  <div class="dash-section" id="ds-impact">
+    <div class="card-section-head"><h3>Dampak Donasi Saya</h3></div>
+    <div class="dash-grid-3">
+      <div class="kpi"><div class="kpi-label">Hari Kunjungan Perawat</div><div class="kpi-val">${Math.floor(total/100000)}</div></div>
+      <div class="kpi"><div class="kpi-label">Keluarga Terbantu (est.)</div><div class="kpi-val">${Math.floor(total/500000)}</div></div>
+      <div class="kpi"><div class="kpi-label">Pelatihan Perawat (est.)</div><div class="kpi-val">${Math.floor(total/1500000)}</div></div>
+    </div>
+    <div class="card-section" style="margin-top:20px">
+      <div class="card-section-head"><h3>Timeline Kontribusi</h3></div>
+      <div class="timeline">
+        ${myDonations.map(d=>`<div class="tl-item"><div class="tl-dot done"></div><div class="tl-body"><h4>${d.projectEmoji||''} ${d.projectTitle}</h4><p>Rp ${fmtNum(d.amount)} — ${d.date}</p></div></div>`).join('')||'<p style="color:var(--ink-soft)">Belum ada donasi.</p>'}
+      </div>
+    </div>
+  </div>
+
+  <div class="dash-section" id="ds-profile">${profileSection(u)}</div>`;
+}
+
+/* ── PROFILE SECTION ── */
+function profileSection(u) {
+  return `<div class="card-section">
+    <div class="card-section-head"><h3>Profil Saya</h3></div>
+    <div style="display:grid;grid-template-columns:auto 1fr;gap:24px;align-items:start">
+      <div class="sidebar-ava" style="width:72px;height:72px;font-size:1.8rem;flex-shrink:0">${u.first[0]}</div>
+      <div>
+        <div class="form-row">
+          <div class="form-group"><label>Nama Depan</label><input value="${u.first}" id="profFirst"/></div>
+          <div class="form-group"><label>Nama Belakang</label><input value="${u.last}" id="profLast"/></div>
+        </div>
+        <div class="form-group"><label>Email</label><input value="${u.email}" id="profEmail"/></div>
+        <div class="form-row">
+          <div class="form-group"><label>WhatsApp</label><input value="${u.phone||''}" id="profPhone"/></div>
+          <div class="form-group"><label>Kota</label><input value="${u.city||''}" id="profCity"/></div>
+        </div>
+        ${u.role==='nurse' ? `
+        <div class="form-row">
+          <div class="form-group"><label>Spesialisasi</label><input value="${u.spec||''}" id="profSpec"/></div>
+          <div class="form-group"><label>Pengalaman (tahun)</label><input type="number" value="${u.exp||0}" id="profExp"/></div>
+        </div>
+        <div class="form-group"><label>Pendidikan Terakhir</label>
+          <select id="profEdu">
+            <option ${(u.edu||'')==='D3 Keperawatan'?'selected':''}>D3 Keperawatan</option>
+            <option ${(u.edu||'')==='D4 Keperawatan'?'selected':''}>D4 Keperawatan</option>
+            <option ${(u.edu||'')==='S1 Keperawatan / Ners'?'selected':''}>S1 Keperawatan / Ners</option>
+            <option ${(u.edu||'')==='S2 Keperawatan'?'selected':''}>S2 Keperawatan</option>
+            <option ${(u.edu||'')==='SPK (Sekolah Perawat Kesehatan)'?'selected':''}>SPK (Sekolah Perawat Kesehatan)</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label>Nomor STR</label><input value="${u.str||''}" id="profStr"/></div>
+          <div class="form-group"><label>Nomor SIP</label><input value="${u.sip||''}" id="profSip"/></div>
+        </div>
+        <div class="form-group"><label>Tarif per Kunjungan (Rp)</label><input type="number" value="${u.price||200000}" id="profPrice"/></div>
+        ` : ''}
+        ${u.role==='proposer' ? `
+        <div class="form-group"><label>Nama Organisasi / Lembaga</label><input value="${u.org||''}" id="profOrg"/></div>
+        <div class="form-group"><label>Nomor Rekening / DANA / GoPay</label><input value="${u.bank||''}" id="profBank"/></div>
+        ` : ''}
+        <button class="btn btn-primary btn-sm" onclick="saveProfile()">Simpan Perubahan</button>
+      </div>
+    </div>
+  </div>`;
+}
+
+function saveProfile() {
+  if(!currentUser) return;
+  currentUser.first = document.getElementById('profFirst').value || currentUser.first;
+  currentUser.last = document.getElementById('profLast').value || currentUser.last;
+  currentUser.phone = document.getElementById('profPhone').value;
+  currentUser.city = document.getElementById('profCity').value;
+  if(currentUser.role === 'nurse') {
+    currentUser.spec = document.getElementById('profSpec').value;
+    currentUser.edu = document.getElementById('profEdu').value;
+    currentUser.exp = parseInt(document.getElementById('profExp').value)||0;
+    currentUser.str = document.getElementById('profStr').value;
+    currentUser.sip = document.getElementById('profSip').value;
+    currentUser.price = parseInt(document.getElementById('profPrice').value)||200000;
+    const ni = DB.nurses.findIndex(n=>n.id===currentUser.id);
+    if(ni>=0) Object.assign(DB.nurses[ni], currentUser);
+  }
+  if(currentUser.role === 'proposer') {
+    currentUser.org = document.getElementById('profOrg').value;
+    currentUser.bank = document.getElementById('profBank').value;
+  }
+  updateHeader();
+  toast('Profil berhasil disimpan','success');
+}
+
+function toggleAvailable() {
+  if(!currentUser) return;
+  currentUser.available = !currentUser.available;
+  const ni = DB.nurses.findIndex(n=>n.id===currentUser.id);
+  if(ni>=0) DB.nurses[ni].available = currentUser.available;
+  const badge = document.getElementById('availBadge');
+  if(badge) {
+    badge.className = 'badge '+(currentUser.available?'badge-green':'badge-red');
+    badge.textContent = currentUser.available ? 'Tersedia' : 'Tidak Tersedia';
+  }
+  toast(currentUser.available ? 'Anda sekarang tersedia' : 'Status diubah ke tidak tersedia');
+}
+
+async function completeBooking(bid) {
+  const { error } = await sb.from('bookings').update({status:'completed'}).eq('id', bid);
+  if(error) { toast('Gagal update','error'); return; }
+  toast('Kunjungan ditandai selesai','success');
+  renderDashboard();
+}
+
+async function toggleAvailable() {
+  if(!currentProfile) return;
+  currentProfile.available = !currentProfile.is_available;
+  const { error } = await sb.from('profiles').update({is_available: currentProfile.available}).eq('id', currentProfile.id);
+  if(error) { toast('Gagal update status','error'); return; }
+  currentProfile.is_available = currentProfile.available;
+  const badge = document.getElementById('availBadge');
+  if(badge) {
+    badge.className = 'badge '+(currentProfile.available?'badge-green':'badge-red');
+    badge.textContent = currentProfile.available ? 'Tersedia' : 'Tidak Tersedia';
+  }
+  const ni = DB.nurses.findIndex(n=>n.id===currentProfile.id);
+  if(ni>=0) DB.nurses[ni].available = currentProfile.available;
+  toast(currentProfile.available ? 'Anda sekarang tersedia' : 'Status diubah ke tidak tersedia');
+}
+
+async function saveProfile() {
+  if(!currentProfile) return;
+  const updates = {
+    first_name: document.getElementById('profFirst').value || currentProfile.first,
+    last_name:  document.getElementById('profLast').value  || currentProfile.last,
+    phone: document.getElementById('profPhone').value,
+    city:  document.getElementById('profCity').value,
+  };
+  if(currentProfile.role === 'nurse') {
+    updates.spec             = document.getElementById('profSpec').value;
+    updates.education        = document.getElementById('profEdu').value;
+    updates.experience_years = parseInt(document.getElementById('profExp').value)||0;
+    updates.str_number       = document.getElementById('profStr').value;
+    updates.sip_number       = document.getElementById('profSip').value;
+    updates.price_per_visit  = parseInt(document.getElementById('profPrice').value)||200000;
+  }
+  if(currentProfile.role === 'proposer') {
+    updates.org_name  = document.getElementById('profOrg').value;
+    updates.bank_info = document.getElementById('profBank').value;
+  }
+  toast('Menyimpan...');
+  const { error } = await sb.from('profiles').update(updates).eq('id', currentProfile.id);
+  if(error) { toast('Gagal menyimpan: '+error.message,'error'); return; }
+  await loadProfile();
+  updateHeader();
+  toast('Profil berhasil disimpan','success');
+}
+
+async function saveEditProject(projId) {
+  const title  = document.getElementById('editTitle').value.trim();
+  const desc   = document.getElementById('editDesc').value.trim();
+  const target = parseInt(document.getElementById('editTarget').value)||0;
+  const days   = parseInt(document.getElementById('editDays').value)||0;
+  const { error } = await sb.from('projects').update({
+    title, description: desc, target_amount: target, days_left: days
+  }).eq('id', projId);
+  if(error) { toast('Gagal update: '+error.message,'error'); return; }
+  closeModal();
+  toast('Project berhasil diperbarui','success');
+  renderDashboard();
+}
+
+/* ───────────────────────────
+   UTILS
+─────────────────────────── */
+function fmtNum(n) {
+  if(n >= 1000000) return (n/1000000).toFixed(1).replace('.0','')+' jt';
+  return n.toString().replace(/\B(?=(\d{3})+(?!\d))/g,'.');
+}
+function roleLabel(r) {
+  return {patient:'Pasien',nurse:'Perawat',donor:'Donatur',proposer:'Pengaju Donasi'}[r]||r;
+}
+function today() {
+  return new Date().toISOString().split('T')[0];
+}
+function formatDate(d) {
+  if(!d) return '';
+  const date = new Date(d);
+  return date.toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+}
+
+/* ───────────────────────────
+   INIT
+─────────────────────────── */
+init();
+const SLOTS = ['08:00','09:00','10:00','11:00','13:00','14:00','15:00','16:00'];
+let selectedSlot = '';
+let selectedDate = '';
+
+function openBookingModal(nurseId) {
+  if(!currentProfile) { toast('Silakan masuk atau daftar terlebih dahulu','error'); showPage('login'); return; }
+  if(currentProfile.role === 'nurse') { toast('Perawat tidak bisa memesan perawat lain','error'); return; }
+  const nurse = DB.nurses.find(n=>n.id===nurseId);
+  if(!nurse) return;
+  if(!nurse.available) { toast('Perawat sedang tidak tersedia','error'); return; }
+
+  selectedSlot = ''; selectedDate = '';
+  const today = new Date();
+  const dateOptions = Array.from({length:7},(_,i)=>{
+    const d = new Date(today);
+    d.setDate(today.getDate()+i+1);
+    return d.toISOString().split('T')[0];
+  });
+
+  document.getElementById('modalContent').innerHTML = `
+    <h3>Pesan ${nurse.first} ${nurse.last}</h3>
+    <p class="sub">${nurse.spec} · ${nurse.city} · Rp ${fmtNum(nurse.price)}/kunjungan</p>
+    <div class="form-group">
+      <label>Jenis Layanan</label>
+      <select id="bookService">
+        <option>Perawatan Lansia</option><option>Pasca Operasi</option>
+        <option>Ibu &amp; Bayi</option><option>Penyakit Kronis</option><option>Rehabilitasi</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>Pilih Tanggal</label>
+      <select id="bookDate" onchange="selectedDate=this.value">
+        <option value="">— Pilih tanggal —</option>
+        ${dateOptions.map(d=>`<option value="${d}">${formatDate(d)}</option>`).join('')}
+      </select>
+    </div>
+    <div class="form-group">
+      <label>Pilih Jam</label>
+      <div class="slot-grid">
+        ${SLOTS.map(s=>`<button class="slot-btn" onclick="selectSlot(this,'${s}')">${s}</button>`).join('')}
+      </div>
+    </div>
+    <div class="form-group">
+      <label>Catatan untuk Perawat</label>
+      <textarea id="bookNote" rows="3" placeholder="Jelaskan kondisi pasien, kebutuhan khusus, dll."></textarea>
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-primary" onclick="submitBooking(${nurseId})">Konfirmasi Pesanan</button>
+      <button class="btn btn-ghost" onclick="closeModal()">Batal</button>
+    </div>`;
+  openModal();
+}
+
+function selectSlot(btn, time) {
+  document.querySelectorAll('.slot-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  selectedSlot = time;
+}
+
+async function submitBooking(nurseId) {
+  const service = document.getElementById('bookService').value;
+  const note    = document.getElementById('bookNote').value;
+  selectedDate  = document.getElementById('bookDate').value;
+  if(!selectedDate) { toast('Pilih tanggal dulu','error'); return; }
+  if(!selectedSlot)  { toast('Pilih jam dulu','error'); return; }
+  toast('Memproses pesanan...');
+  const { data, error } = await sb.from('bookings').insert({
+    patient_id: currentProfile.id,
+    nurse_id: nurseId,
+    service, visit_date: selectedDate, visit_time: selectedSlot,
+    note, status: 'confirmed'
+  }).select().single();
+  if(error) { toast('Gagal memesan: '+error.message,'error'); return; }
+  closeModal();
+  toast('Pesanan berhasil! Perawat akan menghubungi Anda via WhatsApp','success');
+}
+
+async function openBookingDetail(bid) {
+  // Fetch from Supabase with nurse info
+  const { data:b } = await sb.from('bookings')
+    .select('*, nurse:nurse_id(first_name,last_name,spec,phone)')
+    .eq('id', bid).single();
+  if(!b) return;
+  const nurseName  = b.nurse ? b.nurse.first_name+' '+b.nurse.last_name : '—';
+  const nurseSpec  = b.nurse?.spec || '';
+  const nursePhone = b.nurse?.phone || '';
+  document.getElementById('modalContent').innerHTML = `
+    <h3>Detail Pesanan</h3>
+    <p class="sub" style="margin-bottom:20px">Informasi lengkap kunjungan</p>
+    <div style="display:grid;gap:12px">
+      <div style="background:var(--bg);border-radius:var(--r-sm);padding:14px">
+        <div style="font-size:.75rem;color:var(--ink-soft);margin-bottom:4px">PERAWAT</div>
+        <div style="font-weight:700;color:var(--primary)">${nurseName}</div>
+        <div style="font-size:.85rem;color:var(--ink-soft)">${nurseSpec}</div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+        <div style="background:var(--bg);border-radius:var(--r-sm);padding:14px">
+          <div style="font-size:.75rem;color:var(--ink-soft);margin-bottom:4px">TANGGAL</div>
+          <div style="font-weight:700">${formatDate(b.visit_date)}</div>
+        </div>
+        <div style="background:var(--bg);border-radius:var(--r-sm);padding:14px">
+          <div style="font-size:.75rem;color:var(--ink-soft);margin-bottom:4px">JAM</div>
+          <div style="font-weight:700">${b.visit_time} WIB</div>
+        </div>
+      </div>
+      <div style="background:var(--bg);border-radius:var(--r-sm);padding:14px">
+        <div style="font-size:.75rem;color:var(--ink-soft);margin-bottom:4px">STATUS</div>
+        <span class="badge ${b.status==='confirmed'?'badge-green':b.status==='completed'?'badge-blue':'badge-gray'}">${b.status}</span>
+      </div>
+      ${b.note ? `<div style="background:var(--bg);border-radius:var(--r-sm);padding:14px">
+        <div style="font-size:.75rem;color:var(--ink-soft);margin-bottom:4px">CATATAN</div>
+        <div style="font-size:.9rem">${b.note}</div>
+      </div>` : ''}
+    </div>
+    <div class="modal-actions">
+      <a href="https://wa.me/62${(nursePhone||'').replace(/^0/,'')}" target="_blank" class="btn btn-success btn-sm">📱 Hubungi Perawat</a>
+      <button class="btn btn-ghost btn-sm" onclick="closeModal()">Tutup</button>
+    </div>`;
+  openModal();
+}
+
+function openNurseProfile(nurseId) {
+  const n = DB.nurses.find(n=>n.id===nurseId);
+  if(!n) return;
+  document.getElementById('modalContent').innerHTML = `
+    <div style="text-align:center;margin-bottom:20px">
+      <div style="font-size:3.5rem;margin-bottom:12px">${n.emoji||'👩‍⚕️'}</div>
+      <h3>${n.first} ${n.last}</h3>
+      <p style="margin:4px 0">${n.spec} · ${n.city}</p>
+      <p style="font-size:.82rem;color:var(--ink-soft);margin:2px 0">${n.edu||''}</p>
+      <span class="badge ${n.available?'badge-green':'badge-red'}">${n.available?'Tersedia':'Tidak Tersedia'}</span>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px">
+      <div class="ncf-meta-item"><div class="val">⭐ ${n.rating}</div><div class="lbl">Rating</div></div>
+      <div class="ncf-meta-item"><div class="val">${n.reviews}</div><div class="lbl">Ulasan</div></div>
+      <div class="ncf-meta-item"><div class="val">${n.exp} th</div><div class="lbl">Pengalaman</div></div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px">
+      <div style="background:var(--bg);border-radius:var(--r-sm);padding:12px">
+        <div style="font-size:.72rem;color:var(--ink-soft);margin-bottom:3px">NOMOR STR</div>
+        <div style="font-weight:700;font-size:.88rem;color:var(--primary)">${n.str||'—'}</div>
+      </div>
+      <div style="background:var(--bg);border-radius:var(--r-sm);padding:12px">
+        <div style="font-size:.72rem;color:var(--ink-soft);margin-bottom:3px">NOMOR SIP</div>
+        <div style="font-weight:700;font-size:.88rem;color:var(--primary)">${n.sip||'—'}</div>
+      </div>
+    </div>
+    <div style="background:var(--bg);border-radius:var(--r-md);padding:16px;margin-bottom:16px">
+      <div style="font-size:.8rem;color:var(--ink-soft);margin-bottom:4px">TARIF</div>
+      <div style="font-family:var(--font-d);font-size:1.4rem;font-weight:800;color:var(--primary)">Rp ${fmtNum(n.price)}<span style="font-size:.85rem;font-weight:400;color:var(--ink-soft)">/kunjungan</span></div>
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-primary" onclick="closeModal();openBookingModal(${n.id})" ${!n.available?'disabled':''}>📅 Pesan Sekarang</button>
+      <button class="btn btn-ghost" onclick="closeModal()">Tutup</button>
+    </div>`;
+  openModal();
+}
+
+/* ───────────────────────────
+   MODAL: DONATE
+─────────────────────────── */
+let selectedDonateAmount = 0;
+const DONATE_TIERS = [50000,100000,500000,1500000];
+
+function openDonateModal(projectId) {
+  const p = DB.projects.find(pr=>pr.id===projectId);
+  if(!p) return;
+  selectedDonateAmount = 0;
+  const pct = Math.min(100, Math.round(p.raised/p.target*100));
+
+  document.getElementById('modalContent').innerHTML = `
+    <h3>${p.emoji} ${p.title}</h3>
+    <p class="sub">${p.desc}</p>
+    <div class="progress-bar" style="margin-bottom:8px"><div class="progress-fill" style="width:${pct}%"></div></div>
+    <div style="display:flex;justify-content:space-between;font-size:.82rem;color:var(--ink-soft);margin-bottom:20px">
+      <span><strong style="color:var(--accent2)">Rp ${fmtNum(p.raised)}</strong> terkumpul dari Rp ${fmtNum(p.target)}</span>
+      <span>${pct}%</span>
+    </div>
+    <div class="form-group"><label>Pilih Nominal</label>
+      <div class="donate-tiers">
+        ${DONATE_TIERS.map(a=>`<button class="tier-btn" onclick="selectDonate(this,${a})"><div class="amt">Rp ${fmtNum(a)}</div></button>`).join('')}
+      </div>
+      <input type="number" id="donateCustom" placeholder="Atau nominal lain (Rp)" style="width:100%;border:1.5px solid var(--border);border-radius:var(--r-sm);padding:10px 14px;font-size:.9rem;margin-top:8px" oninput="selectedDonateAmount=parseInt(this.value)||0"/>
+    </div>
+    <div class="form-group"><label>Metode Pembayaran</label>
+      <select id="donateMethod">
+        <option>BCA</option><option>Mandiri</option><option>BNI</option><option>BRI</option><option>DANA</option><option>GoPay</option><option>OVO</option>
+      </select>
+    </div>
+    <div id="donateAnon" style="margin-bottom:12px">
+      <label style="display:flex;align-items:center;gap:8px;cursor:pointer;font-size:.88rem">
+        <input type="checkbox" id="donateAnon" style="width:auto"/> Donasi anonim
+      </label>
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-accent" onclick="submitDonate(${projectId})">💛 Donasi Sekarang</button>
+      <button class="btn btn-ghost" onclick="closeModal()">Batal</button>
+    </div>`;
+  openModal();
+}
+
+function selectDonate(btn, amount) {
+  document.querySelectorAll('.tier-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  selectedDonateAmount = amount;
+  const inp = document.getElementById('donateCustom');
+  if(inp) inp.value = '';
+}
+
+async function submitDonate(projectId) {
+  const custom = parseInt((document.getElementById('donateCustom')||{}).value)||0;
+  const amount = custom || selectedDonateAmount;
+  if(!amount || amount < 5000) { toast('Minimal donasi Rp 5.000','error'); return; }
+  if(!currentProfile) { toast('Silakan masuk dulu untuk berdonasi','error'); showPage('login'); return; }
+  const method    = document.getElementById('donateMethod').value;
+  const isAnon    = document.getElementById('donateAnon')?.checked || false;
+  toast('Memproses donasi...');
+  const { error } = await sb.from('donations').insert({
+    user_id: currentProfile.id,
+    project_id: projectId,
+    amount, payment_method: method,
+    is_anonymous: isAnon,
+    status: 'verified'   // langsung verified (manual transfer); ganti 'pending' jika pakai payment gateway
+  });
+  if(error) { toast('Gagal: '+error.message,'error'); return; }
+  // Update cache lokal supaya progress bar langsung bergerak
+  const p = DB.projects.find(pr=>pr.id===projectId);
+  if(p) { p.raised += amount; p.donors += 1; }
+  closeModal();
+  renderLanding();
+  toast('Terima kasih! Donasi Rp '+fmtNum(amount)+' berhasil dicatat 💛','success');
+}
+
+async function completeBooking(bid) {
+  const { error } = await sb.from('bookings').update({ status:'completed' }).eq('id', bid);
+  if(error) { toast('Gagal: '+error.message,'error'); return; }
+  toast('Kunjungan ditandai selesai','success');
+  renderDashboard();
+}
+
+async function toggleAvailable() {
+  if(!currentProfile) return;
+  const newVal = !currentProfile.is_available;
+  const { error } = await sb.from('profiles').update({ is_available: newVal }).eq('id', currentProfile.id);
+  if(error) { toast('Gagal update status','error'); return; }
+  currentProfile.is_available = newVal;
+  currentProfile.available    = newVal;
+  const badge = document.getElementById('availBadge');
+  if(badge) {
+    badge.className = 'badge '+(newVal?'badge-green':'badge-red');
+    badge.textContent = newVal ? 'Tersedia' : 'Tidak Tersedia';
+  }
+  toast(newVal ? 'Status: Tersedia' : 'Status: Tidak Tersedia');
+}
+
+async function submitNewProject() {
+  if(!currentProfile) return;
+  const title  = document.getElementById('newProjTitle').value.trim();
+  const desc   = document.getElementById('newProjDesc').value.trim();
+  const cat    = document.getElementById('newProjCat').value;
+  const emoji  = document.getElementById('newProjEmoji').value.trim() || '📋';
+  const target = parseInt(document.getElementById('newProjTarget').value)||0;
+  const days   = parseInt(document.getElementById('newProjDays').value)||30;
+  const bank   = document.getElementById('newProjBank').value.trim();
+  if(!title) { toast('Isi judul project dulu','error'); return; }
+  if(!desc)  { toast('Isi deskripsi project dulu','error'); return; }
+  if(target < 1000000) { toast('Target minimal Rp 1.000.000','error'); return; }
+  toast('Mengajukan project...');
+  const { error } = await sb.from('projects').insert({
+    proposer_id: currentProfile.id,
+    title, description: desc, emoji, category: cat,
+    target_amount: target, days_left: days,
+    bank_info: bank, status: 'review'
+  });
+  if(error) { toast('Gagal: '+error.message,'error'); return; }
+  clearProjectForm();
+  toast('Project berhasil diajukan! Menunggu review tim Akemat.','success');
+  renderDashboard();
+}
+
+function clearProjectForm() {
+  ['newProjTitle','newProjDesc','newProjEmoji','newProjTarget','newProjDays','newProjBank'].forEach(id=>{
+    const el = document.getElementById(id); if(el) el.value='';
+  });
+}
+
+/* ───────────────────────────
+   MODAL HELPERS
+─────────────────────────── */
+function openModal() {
+  document.getElementById('modalBg').classList.add('open');
+}
+function closeModal(e) {
+  if(!e || e.target===document.getElementById('modalBg') || !e.target) {
+    document.getElementById('modalBg').classList.remove('open');
+  }
+}
+
+/* ───────────────────────────
+   TOAST
+─────────────────────────── */
+function toast(msg, type='') {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.className = 'show'+(type?' '+type:'');
+  clearTimeout(window._toastTimer);
+  window._toastTimer = setTimeout(()=>{ t.className=''; },3500);
+}
+</script>
+</body>
+</html>
